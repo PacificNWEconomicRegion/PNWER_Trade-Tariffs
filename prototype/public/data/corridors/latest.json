@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
- "version": "602a864be049745ac8a1",
- "generatedAt": "2026-12-09T10:33:23Z",
+ "version": "40347d97556e72733eb6",
+ "generatedAt": "2026-12-15T11:36:00Z",
  "files": {
-  "index.json": "33013665951cb55fab67a6bec83e9db2f0c6dae34b670caf856d6faad6e2bb7f",
+  "index.json": "1d7af54f6af653c54790571c17b2d6aacc19af54652bd97c3f8511610096a14d",
   "pairs/AB-AK.json": "59e64a2ee7395c235970fdaf569f24257588d0605480bd4309ce03bcfeba05c0",
   "pairs/AB-ID.json": "1ad0b44d2662ae358d972cdfb2d66d0dce9806f0e843b01666764c040df86103",
   "pairs/AB-MT.json": "697740d22812f3015030d1ef96821c8d177c5b0e75f0b948ca0e5cdd5ebd213c",
