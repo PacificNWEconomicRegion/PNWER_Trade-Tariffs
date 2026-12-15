@@ -19,7 +19,7 @@ import time
 import urllib.request
 from datetime import datetime, timezone
 
-from common import no_em_dash
+from text import no_em_dash
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://www150.statcan.gc.ca/t1/wds/rest/"

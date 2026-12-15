@@ -1,7 +1,7 @@
 # Cross-Border Trade & Tariff Explorer: team guide
 
 **Live site:** https://pnwer-trade-tariffs.vercel.app
-**Repo:** https://github.com/vatsalp2008/PNWER_Trade-Tariffs
+**Repo:** https://github.com/PacificNWEconomicRegion/PNWER_Trade-Tariffs
 
 This guide explains everything on the website: what each part shows, where the numbers come from, how it stays up to date, and how to make common changes. Two other docs go deeper:
 - [`docs/DECISIONS.md`](DECISIONS.md) explains *why* things are done this way: every decision, tradeoff and limitation.
@@ -417,7 +417,7 @@ Added by a teammate in Nov 2026 for B.C. and Alberta (PR #6); Washington and Ida
 
 ### View the site on your laptop
 ```bash
-git clone https://github.com/vatsalp2008/PNWER_Trade-Tariffs.git
+git clone https://github.com/PacificNWEconomicRegion/PNWER_Trade-Tariffs.git
 cd PNWER_Trade-Tariffs/prototype
 npm install
 npm run dev        # open http://localhost:5173

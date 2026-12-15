@@ -34,7 +34,7 @@ npm comes with Node.js; you don't install it separately.
 ### 2. Get the code
 
 ```bash
-git clone https://github.com/vatsalp2008/PNWER_Trade-Tariffs.git
+git clone https://github.com/PacificNWEconomicRegion/PNWER_Trade-Tariffs.git
 cd PNWER_Trade-Tariffs/prototype
 ```
 

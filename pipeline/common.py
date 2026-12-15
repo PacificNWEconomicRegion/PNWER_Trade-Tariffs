@@ -14,6 +14,8 @@ from pathlib import Path
 
 import requests
 
+from text import EM_DASH, no_em_dash  # noqa: F401  (re-exported for the other pipeline modules)
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "prototype" / "src" / "data"
 CACHE_DIR = Path(os.environ.get("PIPELINE_CACHE", ROOT / "pipeline" / ".cache"))
@@ -29,26 +31,6 @@ SESSION.headers["User-Agent"] = "PNWER-trade-explorer-pipeline (student project)
 
 def log(msg: str) -> None:
     print(no_em_dash(msg), flush=True)
-
-
-EM_DASH = chr(0x2014)
-
-
-def no_em_dash(value):
-    """Copy of value (str, list or dict, nested) with every em dash removed. PNWER's site uses none, so every file the
-    pipeline publishes goes through this: text on both sides of a dash is joined with ", ", and a lone dash means "n/a"."""
-    if isinstance(value, str):
-        if EM_DASH not in value:
-            return value
-        if value.strip() == EM_DASH:
-            return "n/a"
-        parts = [p.strip() for p in value.split(EM_DASH)]
-        return ", ".join(p for p in parts if p)
-    if isinstance(value, list):
-        return [no_em_dash(v) for v in value]
-    if isinstance(value, dict):
-        return {k: no_em_dash(v) for k, v in value.items()}
-    return value
 
 
 # ---------- taxonomy (shared with the website) ----------
