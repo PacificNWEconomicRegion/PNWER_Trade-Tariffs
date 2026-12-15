@@ -22,7 +22,7 @@
    "notCostedWhy": null,
    "order": "SOR/2026-186",
    "sourceUrl": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2026-186/FullText.html",
-   "verified": false,
+   "verified": true,
    "note": "Finance Canada's C$27.6B covers the whole September 2026 package (this order plus the steel and aluminum increase); no per-order value was published. Fish and seafood were dropped from the draft before the order was made.",
    "canadaImportsUsd": 13700.0
   },
@@ -42,7 +42,7 @@
    "notCostedWhy": null,
    "order": "SOR/2025-95, as amended",
    "sourceUrl": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2025-95/FullText.html",
-   "verified": false,
+   "verified": true,
    "note": "In force since March 13, 2025 at 25%; most items rose to 50% on Sept 8, 2026. Many specific steel and aluminum products have relief (remission) for all importers.",
    "canadaImportsUsd": 8910.0
   },
@@ -61,8 +61,8 @@
    "notCostedWhy": "vehicles that qualify under CUSMA pay only on their non-Canadian, non-Mexican content, and automakers import set quotas surtax-free, so trade values can't show what's paid",
    "order": "SOR/2025-118",
    "sourceUrl": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2025-118/FullText.html",
-   "verified": false,
-   "note": "25% on vehicles that don't qualify under CUSMA; qualifying vehicles pay 25% on their non-Canadian, non-Mexican content. Trucks over 5 tonnes are exempt.",
+   "verified": true,
+   "note": "25% on vehicles that don't qualify under CUSMA; qualifying vehicles pay 25% on their non-Canadian, non-Mexican content. Light trucks (5 tonnes or less) are covered, plus all-electric trucks of any weight.",
    "canadaImportsUsd": 21400.0
   }
  ],

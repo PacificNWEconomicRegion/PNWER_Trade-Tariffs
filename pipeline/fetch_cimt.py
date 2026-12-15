@@ -61,7 +61,7 @@ def aggregate_year(year: int, *, detail: bool, rank: bool, fresh: bool) -> dict[
                 chunk["flow"] = flow
                 us = chunk["country"] == "US"
 
-                # Our provinces: partner (U.S.) vs world, by HS4 — the main series.
+                # Our provinces: partner (U.S.) vs world, by HS4, the main series.
                 p = chunk[chunk["province"].isin(PROVINCES)].assign(us=us)
                 out["prov"].append(p.groupby(["flow", "province", "ym", "hs4", "us"], as_index=False)["value"].sum())
 

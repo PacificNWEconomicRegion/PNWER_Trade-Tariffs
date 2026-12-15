@@ -41,7 +41,7 @@ import requests
 
 import fetch_census
 import fetch_economy
-from common import DATA_DIR, ROOT, get_json, log, statcan_points
+from common import DATA_DIR, ROOT, get_json, log, no_em_dash, statcan_points
 from provincial_trade import atomic_write, digest, dumps
 
 OUT_DIR = ROOT / "prototype" / "public" / "data" / "regional"
@@ -476,14 +476,13 @@ def headlines(d: dict) -> dict:
     t, c, e = d["travellers"], d["crossings"], d.get("energy")
     for st, name in STATES.items():
         items = []
-        # Canadians driving home through the B.C. crossings facing this state.
+        # Canadians returning home by car through the B.C. crossings facing this state (worded as PNWER asked, Dec 2026).
         ports = [g for g, p in t["ports"].items() if p["facing"] == st]
         i, j = t["months"].index(t["lastMonth"]), t["months"].index(same_month_earlier(t["lastMonth"], 2))
         now = sum(t["series"][g][i] or 0 for g in ports)
         then = sum(t["series"][g][j] or 0 for g in ports)
-        crossings = " and ".join(t["ports"][g]["name"] for g in ports) if len(ports) <= 2 else f"the {len(ports)} B.C. crossings facing {name}"
         items.append({"kind": "change", "change": r4(change(now, then)), "value": now, "month": t["lastMonth"], "baseMonth": t["months"][j],
-                      "text": f"Canadians driving home through {crossings}", "source": "Statistics Canada, table 24-10-0053"})
+                      "text": f"Canadians crossing the U.S.–Canada border by car at {name} border crossings", "source": "Statistics Canada, table 24-10-0053"})
         # Energy: Washington's refineries run on Canadian crude; Idaho's Eastport is the main door for Canadian gas.
         if e and st == "WA":
             ca, world = e["crude"]["kbbl"]["canada"][-1], e["crude"]["kbbl"]["world"][-1]
@@ -515,7 +514,7 @@ def publish(dataset: dict, quality: dict, heads: dict) -> bool:
     content = dumps(dataset).encode()
     version = digest(content)[:20]
     current = OUT_DIR / "latest.json"
-    head_bytes = (json.dumps({"version": version, "states": heads}, indent=1, ensure_ascii=False) + "\n").encode()
+    head_bytes = (json.dumps({"version": version, "states": no_em_dash(heads)}, indent=1, ensure_ascii=False) + "\n").encode()
     if current.exists() and json.loads(current.read_text()).get("version") == version:
         if not HEADLINES.exists() or HEADLINES.read_bytes() != head_bytes:  # wording changed, data didn't
             atomic_write(HEADLINES, head_bytes)

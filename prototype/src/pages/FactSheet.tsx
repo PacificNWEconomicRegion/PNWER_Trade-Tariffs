@@ -9,7 +9,7 @@ import { PageWatermark } from '../components/SampleWatermark'
 import { Stat } from '../components/Stat'
 import { TariffTable } from '../components/TariffTable'
 import { TopProductsTable } from '../components/TopProductsTable'
-import { SHEET_CREDIT, SITE_TITLE } from '../config'
+import { ORG_LOGO, SHEET_CREDIT, SHOW_BUSINESS_QUOTES, SITE_TITLE } from '../config'
 import {
   affordability,
   borderHeadlines,
@@ -62,7 +62,7 @@ function Sheet({ j, scope }: { j: Jurisdiction; scope: ScopeId }) {
   const label = scopeLabel(scope)
   useEffect(() => {
     const prev = document.title
-    document.title = `${j.id} ${label} fact sheet (sample)`
+    document.title = `${j.id} ${label} fact sheet${isReal('trade') ? '' : ' (sample)'}`
     return () => {
       document.title = prev
     }
@@ -113,7 +113,10 @@ function SheetHeader({ j, scope, title, sub, tags = true, sample }: { j: Jurisdi
   return (
     <header className="sheet-head">
       <div className="sheet-kicker">
-        <span>{SITE_TITLE}</span>
+        <span className="sheet-brand">
+          <img className="sheet-logo" src={ORG_LOGO.src} alt={ORG_LOGO.alt} />
+          {SITE_TITLE}
+        </span>
         <span className="sheet-kicker-right">
           {lastUpdated && <span>Updated {dateLabel(lastUpdated)}</span>}
           {sample ? (
@@ -269,6 +272,7 @@ function PageTwo({ j, scope }: { j: Jurisdiction; scope: ScopeId }) {
   const active = shown.filter((x) => (x.kind === 'tariff' || x.kind === 'counter-tariff') && isInEffect(x)).length
   const sector = scopeSector(scope)
   const quote = data.quotes.find((q) => q.sector === (sector ?? 'mfg'))!
+  const hasBorder = borderHeadlines(j.id).length > 0
   const empRate = je.employmentRate
   const gdpPc = je.gdpPerCapita
   const us = j.country === 'US'
@@ -385,16 +389,18 @@ function PageTwo({ j, scope }: { j: Jurisdiction; scope: ScopeId }) {
         </p>
       </ChartCard>
 
-      <div className="two-col">
-        {/* WA and ID show real border and energy indicators in place of the placeholder quote. */}
-        {borderHeadlines(j.id).length ? (
+      {/* WA and ID show border and energy indicators; the quote box stays off until PNWER has real stakeholder quotes. */}
+      <div className={hasBorder || SHOW_BUSINESS_QUOTES ? 'two-col' : undefined}>
+        {hasBorder ? (
           <AcrossBorder j={j.id} variant="sheet" />
         ) : (
-          <section className="card quote-card">
-            <h3>What businesses are saying</h3>
-            <blockquote>“{quote.text}”</blockquote>
-            <p className="micro">{quote.attribution}</p>
-          </section>
+          SHOW_BUSINESS_QUOTES && (
+            <section className="card quote-card">
+              <h3>What businesses are saying</h3>
+              <blockquote>“{quote.text}”</blockquote>
+              <p className="micro">{quote.attribution}</p>
+            </section>
+          )
         )}
         <section className="card notes-card">
           <h3>About these numbers</h3>

@@ -428,7 +428,7 @@ function bizAffordScenario(j: Jurisdiction, biz: Business, last12: { exports: nu
 const exposureOf = (share: number): Exposure => (share >= 0.09 ? 'High' : share >= 0.05 ? 'Moderate' : 'Low')
 
 // ---------- quotes (placeholders) ----------
-const PLACEHOLDER = 'Placeholder — to be replaced with stakeholder input gathered by PNWER'
+const PLACEHOLDER = 'Placeholder, to be replaced with stakeholder input gathered by PNWER'
 const QUOTES: Quote[] = [
   { sector: 'ag', text: 'We used to plan a season ahead. Now we can’t price next month’s shipment to Canada because the tariff could change before it crosses.', attribution: PLACEHOLDER },
   { sector: 'energy', text: 'Our customers on both sides of the border depend on the same pipelines and power lines. Any tariff on energy shows up on household bills.', attribution: PLACEHOLDER },
@@ -566,4 +566,4 @@ const data = build()
 const outPath = new URL('../src/data/mock.json', import.meta.url)
 writeFileSync(outPath, JSON.stringify(data))
 const kb = (JSON.stringify(data).length / 1024).toFixed(0)
-console.log(`Wrote src/data/mock.json (${kb} KB) — ${JURISDICTIONS.length} jurisdictions × ${1 + SECTORS.length + BUSINESSES.length} scopes`)
+console.log(`Wrote src/data/mock.json (${kb} KB): ${JURISDICTIONS.length} jurisdictions × ${1 + SECTORS.length + BUSINESSES.length} scopes`)

@@ -22,7 +22,7 @@ export function ChartCard({ title, subtitle, source, sample = false, exportName,
         <div>
           <h3>
             {title}
-            {sample && <span className="sample-tag" title="Placeholder numbers — not real data">Sample</span>}
+            {sample && <span className="sample-tag" title="Placeholder numbers, not real data">Sample</span>}
           </h3>
           {subtitle && <p className="card-sub">{subtitle}</p>}
         </div>

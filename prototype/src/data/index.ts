@@ -297,7 +297,7 @@ export const twoWay = (j: JurisdictionId, scope: ScopeId) => {
   return t.exports + t.imports
 }
 
-// Basic checks on load — the same kind a real pipeline must pass before publishing.
+// Basic checks on load: the same kind a real pipeline must pass before publishing.
 function validate(d: MockData) {
   const problems: string[] = []
   for (const j of JURISDICTIONS) {

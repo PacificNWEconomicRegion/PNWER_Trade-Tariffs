@@ -24,7 +24,7 @@ import fetch_cimt
 import fetch_economy
 import fetch_tariffs
 import sections
-from common import DATA_DIR, FIRST_YEAR, PROVINCES, ROOT, US_STATES, business_of, log, scopes
+from common import DATA_DIR, FIRST_YEAR, PROVINCES, ROOT, US_STATES, business_of, log, no_em_dash, scopes
 from names import PROVINCE_NAMES, STATE_NAMES, product_name, register_descriptions
 
 MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -441,7 +441,7 @@ def main() -> None:
     problems = (run_checks(trade, census, cimt_recent, last_ym) + problems_extra + check_provincial(inputs, fx, months)
                 + check_corridors(cimt_recent, months))
     if problems:
-        log("DATA CHECKS FAILED — real.json not written:")
+        log("DATA CHECKS FAILED: real.json not written:")
         for p in problems:
             log(f"  - {p}")
         sys.exit(1)
@@ -472,7 +472,7 @@ def main() -> None:
         "scenario": scenario,
     }
     path = DATA_DIR / "real.json"
-    path.write_text(json.dumps(out, separators=(",", ":")))
+    path.write_text(json.dumps(no_em_dash(out), separators=(",", ":")))
     log(f"Wrote {path.relative_to(ROOT)} ({path.stat().st_size / 1024:.0f} KB). All checks passed.")
     wa = {a['year']: a for a in trade['WA']['all']['annual']}[2025]
     log(f"  WA 2025 with Canada: exports ${wa['exports']:,.0f}M, imports ${wa['imports']:,.0f}M")

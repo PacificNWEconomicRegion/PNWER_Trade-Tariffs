@@ -23,8 +23,8 @@ It's the **tool** half of the project. The written assessment for PNWER is a sep
 **Data status:**
 - **Official public data:** every number comes from a U.S. or Canadian government source: Census Bureau, BLS, BEA, Statistics Canada, Bank of Canada.
 - **Currency:** every dollar amount is in **U.S. dollars (US$)**. Canadian figures are converted at Bank of Canada rates.
-- **Dates:** every page shows when the site was last updated and the latest month of trade data (currently **August 2026**). Other figures show their own year.
-- **Placeholders:** only the "What businesses are saying" quotes, until PNWER supplies real stakeholder input.
+- **Dates:** every page shows when the site was last updated and the latest month of trade data (shown in the header). Other figures show their own year.
+- **Business quotes:** the "What businesses are saying" box is switched off until PNWER gathers real stakeholder quotes.
 
 ### The pages
 
@@ -83,8 +83,8 @@ A **scope** is either "All traded goods", one sector, or one business.
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
-│ Cross-Border Trade & Tariff Explorer      [Official public data]   │
-│ Dashboard · Updates · Terms   [Updated Nov 4 · trade through Aug 2026]│
+│ [PNWER logo] Cross-Border Trade & Tariff Explorer [Official data]  │
+│ Dashboard · Updates · Terms   [Updated <date> · trade through <month>]│
 ├────────────────────────────────────────────────────────────────────┤
 │ [All sectors] [Agriculture & Food ●] [Energy ●] [Manufacturing ●] …│
 │ Business ▾   Jurisdiction ▾   Colour map by ▾   (Today | If USMCA ends)│
@@ -104,12 +104,12 @@ A **scope** is either "All traded goods", one sector, or one business.
 ```
 
 ### 2.1 Header
-- **Title and tagline.** Click the title to return to the dashboard from any page.
+- **PNWER logo, title and tagline.** Click the title to return to the dashboard from any page. Fact sheets carry the logo at the top too.
 - **Credit line** under the tagline: "A student project for PNWER by Northeastern University, Seattle" (links to the Seattle campus site). It's kept short and near the top so it shows inside PNWER's embed.
 - **Navigation:** *Dashboard*, *Trade & tariff updates*, *Data & verification* (`/data`), and *What the terms mean* (a plain-language glossary page, `/glossary`).
 - **Badges:**
   - **Official public data:** every section uses real data. If a section ever falls back to placeholders, this changes to a warning badge.
-  - **Updated [date] · trade data through Aug 2026:** the last date the site's content changed (it checks daily), and the latest month of trade data both countries have published, usually 5–6 weeks behind today.
+  - **Updated [date] · trade data through [month]:** the last date the site's content changed (it checks daily), and the latest month of trade data both countries have published, usually 5–6 weeks behind today.
 
 ### 2.2 Sector tabs
 - One round button for **All sectors**, plus one for each of the 7 sectors.
@@ -178,7 +178,7 @@ One row per business in the chosen sector (or all 28 under "All sectors").
 |---|---|---|
 | Business | Name (and sector, when showing all) | same |
 | Trade | **Total trade**, last 12 months | Two columns: **U.S. states ↔ Canada** and **Provinces ↔ U.S.**, each with its change since 2024 |
-| Since 2024 | % change vs. 2024 (red = down). "—" means there was no trade in 2024 to compare. | (inside the trade columns) |
+| Since 2024 | % change vs. 2024 (red = down). "n/a" means there was no trade in 2024 to compare. | (inside the trade columns) |
 | Tariffs today | Coloured tags (below) | same |
 | Trend | Tiny chart of trade over time; the shaded end is the tariff era | same |
 | Fact sheet → | Opens that business's fact sheet | (needs a place selected) |
@@ -248,7 +248,7 @@ Every number on the sheet names its source, and its year where sources differ.
 
 | Section | What it shows | Source |
 |---|---|---|
-| **Header** | "[Scope] in [Jurisdiction]", the date the site was last updated, an *Official data* badge, and tags: *Focus sector*, *In-depth jurisdiction*, *Trade data through Aug 2026 (latest published)*, *All amounts in US$* | |
+| **Header** | "[Scope] in [Jurisdiction]", the date the site was last updated, an *Official data* badge, and tags: *Focus sector*, *In-depth jurisdiction*, *Trade data through [month] (latest published)*, *All amounts in US$* | |
 | **Four headline numbers** | Exports to the partner (last 12 months, in US$); imports from the partner; change in total trade vs. the previous 12 months; the partner's rank among this place's export markets (e.g. Canada is **#2** for Washington) | Census / Statistics Canada |
 | **Trade across three eras** | Trade with the partner over the previous 12 months, quarterly from Dec 2017, in three shaded periods (see notes below) | Census / Statistics Canada |
 | **Economic integration** | Share of exports going to the partner and share of imports coming from it, plus a bar chart of the **main trading partners across the border** (e.g. WA's top provinces: B.C., Alberta, Ontario…) | Census / Statistics Canada; Statistics Canada CIMT for province ↔ state |
@@ -274,7 +274,7 @@ Every number on the sheet names its source, and its year where sources differ.
 | **Affordability · today's tariffs** | Food, fuel & farm inputs imported from the partner; estimated U.S. tariffs paid, with tariffs per household or the average tariff rate beside it; estimated Canadian counter-tariffs per year; prices (see below) | Census; BLS; Statistics Canada; Canada Gazette |
 | **Tariff actions since January 2025** | Numbered table: date, action (linked to its official source), who, rate, whether USMCA goods are exempt, status. It shows the 10 most relevant actions, and the subtitle says how many touched the scope and how many are still in effect. | Curated timeline |
 | **If USMCA ends (estimate)** | Share crossing tariff-free today; average U.S. tariff if USMCA ends; extra U.S. tariffs per year (and % of the trade); an upper-bound Section 301 line; a **risk level** with its key (see below) | Census duty data |
-| **What businesses are saying** | A quote box. **Currently a placeholder**, to be replaced with stakeholder input from PNWER. On **Washington and Idaho** sheets it's replaced by **Across the border**: Canadians driving home through the nearby B.C. crossings (vs. the same month in 2024), and an energy link: Canada's share of the foreign crude run by Washington refineries, or Eastport's share of all Canadian gas piped into the U.S. | Statistics Canada 24-10-0053; EIA |
+| **Across the border** (Washington and Idaho only) | Canadians crossing the U.S.–Canada border by car at the state's border crossings (vs. the same month two years earlier), and an energy link: Canada's share of the foreign crude run by Washington refineries, or Eastport's share of all Canadian gas piped into the U.S. On the other 8 jurisdictions, *About these numbers* takes the full width. A "What businesses are saying" quote box can sit here too, but it's switched off until PNWER gathers real stakeholder quotes (see *Turn on business quotes* below). | Statistics Canada 24-10-0053; EIA |
 | **About these numbers** | Three short method notes for that jurisdiction, plus where to find the glossary | |
 
 **Employment details:**
@@ -302,7 +302,7 @@ Every number on the sheet names its source, and its year where sources differ.
 
 | Number | What it means | How it's worked out | Source (year) |
 |---|---|---|---|
-| Exports / imports with partner | Value of goods crossing the border in the latest 12 months | Sum of monthly values, Sep 2025–Aug 2026. Provinces converted to USD at each month's Bank of Canada rate. | Census; Statistics Canada CIMT; Bank of Canada |
+| Exports / imports with partner | Value of goods crossing the border in the latest 12 months | Sum of the monthly values over the latest 12 published months. Provinces converted to USD at each month's Bank of Canada rate. | Census; Statistics Canada CIMT; Bank of Canada |
 | Change in total trade | Latest 12 months vs. the 12 before | (exports + imports) ÷ previous (exports + imports) − 1 | same |
 | Change since 2024 | Latest 12 months vs. calendar 2024 | Same formula against 2024 | same |
 | Partner's export-market rank | Where the partner ranks among all destinations | All countries, last full year (2025), no regional groups | Census; Statistics Canada |
@@ -426,7 +426,7 @@ You need Node.js 20.19+ or 22.12+ (22 LTS recommended). Full setup is in the [RE
 
 ### Make any change
 1. Create a branch: `git checkout -b your-name/what-you-are-changing`.
-2. Edit, then run `npm run test:data`, `npm run lint` and `npm run build` inside `prototype/` (and `python -m unittest discover -s pipeline/tests` if you changed the pipeline). They must pass.
+2. Edit, then run `npm run test:data`, `npm run lint` and `npm run build` inside `prototype/` (and `python -m unittest discover -s pipeline/tests` if you changed the pipeline). They must pass. Don't use em dashes in any text or data: a test fails if one appears, and the pipeline removes them from everything it publishes.
 3. Push and open a pull request. GitHub runs **Check pipeline and site** (all tests, lint and the build) on it; it must be green. Check the Vercel preview link on the PR.
 4. Merge when someone has reviewed it. If something goes wrong after merging, see *If something breaks* below.
 
@@ -524,6 +524,12 @@ Each event in `prototype/src/data/tariff-events.json` looks like this:
 
 ### Add a PNWER statement
 Copy it from https://www.pnwer.org/trade-and-tariffs.html into `prototype/src/data/pnwer-engagement.json`, using the same fields as a team pick.
+
+### Turn on business quotes
+When PNWER has real stakeholder quotes, replace the placeholder `quotes` in `prototype/src/data/mock.json` (one per sector: `sector`, `text`, `attribution`), set `SHOW_BUSINESS_QUOTES` to `true` in `prototype/src/config.ts`, and run the fit check.
+
+### Change the PNWER logo
+Replace `prototype/public/pnwer-logo.png` with the new file (a transparent PNG, trimmed to its edges). The header and every fact sheet pick it up.
 
 ### Change or remove the team credit
 All the credit text is in `prototype/src/config.ts`: the team name (`SITE_CREDIT_TEAM`), the university name and link (`SITE_CREDIT_SCHOOL`), the student names (`TEAM_MEMBERS`) and the line on page 2 of every fact sheet (`SHEET_CREDIT`). Set `SITE_CREDIT_SHOW_HEADER` to `false` to hide the header line, set `SHEET_CREDIT` to `''` to hide the fact-sheet line, or empty the `TEAM_MEMBERS` list to drop the names. Run the fit check after changing `SHEET_CREDIT`.
@@ -646,7 +652,7 @@ The team, through pull requests. The automatic watcher only *flags* new actions 
 | **HS code** | The international product classification. 2 digits = chapter (e.g. 44 = wood); 4 digits = product group (e.g. 4407 = sawn lumber). |
 | **NAICS** | The North American industry classification used for jobs and GDP (e.g. 3364 = aerospace manufacturing). |
 | **Total trade** | Exports plus imports (called "two-way trade" before Nov 2026). |
-| **Last 12 months** | The latest 12 months both countries have published (currently Sep 2025–Aug 2026). |
+| **Last 12 months** | The latest 12 months both countries have published (the header shows the last one). |
 | **State of origin of movement** | How the U.S. assigns exports to states: where goods begin their journey to the border. |
 | **Province of clearance** | How Canada assigns imports to provinces: where goods clear customs. |
 | **Tariff-free share** | The part of trade that paid no U.S. tariff. |

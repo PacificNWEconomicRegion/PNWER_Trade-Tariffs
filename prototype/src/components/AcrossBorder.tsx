@@ -11,7 +11,7 @@ const short = (source: string) =>
     : source.startsWith('U.S. Bureau of Transportation Statistics') ? 'BTS'
     : source.replace('Statistics Canada, table ', 'Statistics Canada ')
 
-const figure = (h: BorderHeadline) => (h.kind === 'share' ? pct(h.share ?? 0) : h.change == null ? '—' : signedPct(h.change, 0))
+const figure = (h: BorderHeadline) => (h.kind === 'share' ? pct(h.share ?? 0) : h.change == null ? 'n/a' : signedPct(h.change, 0))
 const tone = (h: BorderHeadline) => (h.kind === 'share' ? 'share' : (h.change ?? 0) < 0 ? 'down' : 'up')
 const when = (h: BorderHeadline) =>
   h.kind === 'share' ? (h.period === '12 months' ? `12 months to ${month(h.month)}` : month(h.month)) : `${month(h.month)} vs ${month(h.baseMonth ?? h.month)}`

@@ -2,7 +2,7 @@ import { eventStatus } from '../data'
 import type { TariffEvent } from '../data/types'
 import { dateLabel } from '../lib/format'
 
-const EXEMPT_LABEL = { yes: 'Yes', no: 'No', partial: 'Partly', 'n/a': '—' } as const
+const EXEMPT_LABEL = { yes: 'Yes', no: 'No', partial: 'Partly', 'n/a': 'n/a' } as const
 
 /** Numbered list of tariff and policy events; numbers match the chart markers. */
 export function TariffTable({ events }: { events: TariffEvent[] }) {

@@ -43,7 +43,7 @@ export function CounterTariffData() {
           <li><strong>An upper bound.</strong> It’s before the relief (remission) Canada grants some importers, for example manufacturers and food processors, and it assumes the same goods keep crossing; tariffs usually reduce them.</li>
           <li>Some measures can’t be costed from trade data and are left out (see the list above), for example surtaxes that apply only to goods that don’t qualify under CUSMA, or only to the non-North-American content of vehicles.</li>
           <li>The province is where goods clear customs, which isn’t always where they’re used.</li>
-          <li>Measures marked “not yet verified” have not been checked against the official order by the team.</li>
+          {ct.measures.some((m) => !m.verified) && <li>Measures marked “not yet verified” have not been checked against the official order by the team.</li>}
         </ul>
         <p>Sources: Canada Gazette, Part II (surtax orders); Department of Finance Canada; Statistics Canada, Canadian International Merchandise Trade (imports by tariff item). Built {dateLabel(ct.asOf)}.</p>
       </details>
@@ -68,7 +68,7 @@ function Overview({ ct, current, onPick }: { ct: CounterTariffs; current: Jurisd
                     <span className="muted"> · {us ? 'goods from the state' : 'imports from the U.S.'}</span></td>
                   <td>{usd(a.duties)}</td>
                   <td>{usd(a.covered)}</td>
-                  <td>{a.trade ? pct(a.covered / a.trade, 1) : '—'}</td>
+                  <td>{a.trade ? pct(a.covered / a.trade, 1) : 'n/a'}</td>
                 </tr>
               )
             })}
@@ -99,11 +99,11 @@ function Place({ ct, j }: { ct: CounterTariffs; j: JurisdictionId }) {
         <div className="stat">
           <div className="stat-label">Goods on Canada’s lists</div>
           <div className="stat-value">{usd(a.covered)}</div>
-          <div className="stat-note">{a.trade ? pct(a.covered / a.trade, 1) : '—'} of the {usd(a.trade)} {us ? `Canada imported from ${place.name}` : 'imported from the U.S.'}</div>
+          <div className="stat-note">{a.trade ? pct(a.covered / a.trade, 1) : 'n/a'} of the {usd(a.trade)} {us ? `Canada imported from ${place.name}` : 'imported from the U.S.'}</div>
         </div>
         <div className="stat">
           <div className="stat-label">Average surtax on those goods</div>
-          <div className="stat-value">{a.covered ? pct(a.duties / a.covered, 0) : '—'}</div>
+          <div className="stat-value">{a.covered ? pct(a.duties / a.covered, 0) : 'n/a'}</div>
           <div className="stat-note"><Link to={`/factsheet/${j}/all`}>Fact sheet for {place.name} →</Link></div>
         </div>
       </div>

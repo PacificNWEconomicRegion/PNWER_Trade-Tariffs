@@ -1,13 +1,15 @@
-# Cross-Border Trade & Tariff Explorer (prototype)
+# Cross-Border Trade & Tariff Explorer: website
 
-A clickable prototype for the PNWER project: pick a sector or business and one of PNWER's
-10 jurisdictions, see how cross-border trade, tariffs and USMCA affect it, and download a
-2-page fact sheet.
+The website for PNWER's trade and tariff dashboard. On it, a visitor:
+- picks a sector or business and one of PNWER's 10 jurisdictions;
+- sees how cross-border trade, tariffs and USMCA affect it;
+- downloads a 2-page fact sheet.
 
-> **All numbers are sample data.** They are generated to look realistic and must not be
-> cited. Every page, PDF and exported image is watermarked "SAMPLE DATA". The tariff/policy
-> events in `src/data/reference.ts` are compiled from public reporting and still need to be
-> checked against official sources.
+**Where the numbers come from:**
+- Every figure comes from official public data, written by the Python pipeline in `../pipeline/` and refreshed daily by GitHub Actions.
+- `src/data/mock.json` is a fallback used only if a real data file is ever missing. The page then marks those sections "Sample".
+
+The project overview is in the [main README](../README.md). The team guide, [docs/WEBSITE_GUIDE.md](../docs/WEBSITE_GUIDE.md), covers every page, every number and common tasks.
 
 ## Run it
 
@@ -22,63 +24,56 @@ Other commands:
 |---|---|
 | `npm run build` | Type-check and build the static site into `dist/` |
 | `npm run preview` | Serve the built site at http://localhost:4173 |
-| `npm run mock` | Regenerate `src/data/mock.json` (same output every time) |
 | `npm run lint` | Lint |
+| `npm run test:data` | Check the published data, the downloads, and that no em dashes appear anywhere |
+| `npm run mock` | Regenerate the fallback `src/data/mock.json` (same output every time) |
 | `scripts/check-factsheets.sh` | With `preview` running: confirms fact sheets print as exactly 2 pages with nothing cut off |
 
 ## What's in it
 
-- **Dashboard (`/`)**
-  - Sector tabs, a business picker, and a jurisdiction picker. The jurisdiction can also be picked on the map.
-  - A scenario switch: today's tariffs, or if USMCA ends.
-  - A side panel with one headline number for each of PNWER's four lenses: integration, competitiveness, affordability and employment.
-  - A businesses table showing which tariffs hit each business.
-  - A tariff/policy timeline.
-- **Fact sheet (`/factsheet/:jurisdiction/:scope`)**: a 2-page Letter document.
-  - The scope is `all`, a sector id (e.g. `ag`) or a business id (e.g. `dairy`).
+- **Dashboard (`/`):**
+  - sector tabs, a business picker and a jurisdiction picker (also on the map);
+  - a switch between today's tariffs and "if USMCA ends";
+  - one headline number for each of PNWER's four lenses;
+  - a businesses table, the tariff and policy timeline, and the latest updates.
+- **Fact sheet (`/factsheet/:jurisdiction/:scope`):** a 2-page Letter document.
+  - The scope is `all`, a sector id (for example `ag`) or a business id (for example `dairy`).
   - "Download PDF" opens the print dialog; choose "Save as PDF".
-  - Each chart has a PNG button for slides.
+- **Corridor fact sheet (`/corridor/:province/:state`):** trade between one province or territory and one state since 1990.
+- **Data & verification (`/data`):** the detailed datasets, with downloads.
+- **Trade & tariff updates (`/news`)** and **What the terms mean (`/glossary`)**.
 
 ## How the code is organised
 
 ```
 src/
-  config.ts              site title, tariff-list date
+  config.ts              site title, credits, PNWER logo, tariff-list date
   data/
-    types.ts             the data contract (real data must match this shape)
-    reference.ts         jurisdictions, sectors → businesses, tariff events, source labels
-    mock.json            generated sample data (do not edit by hand)
-    index.ts             the only place the UI reads data from
-    pnwer-region.geo.json  map shapes (Natural Earth, public domain)
-  components/            map, charts, tables, watermark, PNG export
-  pages/                 Dashboard.tsx, FactSheet.tsx
-  lib/                   number/date formatting, colours
+    types.ts             the data contract (the pipeline must produce this shape)
+    index.ts             the only place the dashboard and fact sheets read data from
+    real.json            trade, economy, affordability and scenario data (pipeline/build.py)
+    tariff-events.json   the curated tariff timeline (edited by hand, with official sources)
+    sectors.json         sectors, businesses and their product codes (shared with the pipeline)
+    news.json            the updates feed (pipeline/fetch_news.py)
+    mock.json            fallback sample data, used only if a real file is missing
+  components/            map, charts, tables, PNG export
+  pages/                 one file per page
+  lib/                   number and date formatting, colours
+public/
+  data/                  versioned datasets for the Data page and corridor sheets
+  pnwer-logo.png         the PNWER logo in the header and on fact sheets
 scripts/
-  generate-mock-data.ts  builds mock.json from reference.ts
   check-factsheets.sh    2-page fit check
 ```
 
-## Swapping in real data later
+## Deploying
 
-1. Write a data pipeline (e.g. Python) that outputs the shape in `src/data/types.ts`:
-   - Census for U.S. states
-   - Statistics Canada for provinces
-   - BEA/BLS for GDP and jobs
-   - the tariff tracker
-2. Point `src/data/index.ts` at the real file instead of `mock.json`. The UI doesn't need to change.
-3. Remove the watermark only once every figure has been checked.
-4. Re-run `scripts/check-factsheets.sh`. Longer real product names can push a page over.
+It's a static site with no server, so any static host works:
+- **Build command:** `npm run build`.
+- **Output folder:** `dist`.
+- **Page addresses:** `vercel.json` makes addresses like `/factsheet/WA/ag` work on Vercel. Cloudflare Pages does the same automatically.
 
-Things to get right when switching to real data:
-- Use full calendar years: the Census December "year-to-date" values.
-- Never add HS4 and HS6 rows together.
-- Never add the U.S.-side and Canadian-side totals together (it's the same shipments counted twice).
-
-## Deploying (later)
-
-It's a static site with no server and no secrets, so it can go on Vercel as-is:
-- Import the folder.
-- Build command: `npm run build`. Output folder: `dist`.
-- `vercel.json` already handles page URLs like `/factsheet/WA/ag`.
-
-`.env.local` (not committed, not bundled) holds the Census API key for the future data pipeline. Never prefix it with `VITE_`, or it would be bundled into the website.
+The data keys (`CENSUS_API_KEY`, `EIA_API_KEY`) are only for the pipeline:
+- **Locally:** they live in `.env.local`, which is never committed.
+- **In GitHub Actions:** they are repository secrets.
+- **Never** prefix them with `VITE_`, or they would be bundled into the public website.

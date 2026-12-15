@@ -4,15 +4,15 @@
   {
    "id": "us-ieepa",
    "date": "2025-03-04",
-   "end": "2026-02-20",
+   "end": "2026-02-24",
    "imposedBy": "US",
    "kind": "tariff",
    "measure": "IEEPA \"border\" tariffs on Canadian goods",
-   "rate": "25% (10% energy & potash)",
+   "rate": "25% (10% energy)",
    "rateNum": 0.25,
    "usmcaExempt": "partial",
    "businesses": "all",
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2025/02/07/2025-02406/imposing-duties-to-address-the-flow-of-illicit-drugs-across-our-northern-border"
   },
   {
@@ -35,10 +35,15 @@
     "paper",
     "machinery",
     "electronics",
-    "woodprod"
+    "woodprod",
+    "grains",
+    "agother",
+    "consumer",
+    "metalsother",
+    "lumber"
    ],
-   "verified": false,
-   "sourceUrl": null
+   "verified": true,
+   "sourceUrl": "https://gazette.gc.ca/rp-pr/p2/2025/2025-03-12/html/sor-dors66-eng.html"
   },
   {
    "id": "us-ieepa-exempt",
@@ -49,7 +54,7 @@
    "rate": "0% for compliant goods",
    "usmcaExempt": "yes",
    "businesses": "all",
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2025/03/11/2025-03990/amendment-to-duties-to-address-the-flow-of-illicit-drugs-across-our-northern-border"
   },
   {
@@ -65,7 +70,7 @@
     "steel",
     "aluminum"
    ],
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2025/02/18/2025-02833/adjusting-imports-of-steel-into-the-united-states"
   },
   {
@@ -74,17 +79,15 @@
    "imposedBy": "CA",
    "kind": "counter-tariff",
    "measure": "Canadian counter-tariffs on U.S. steel & aluminum (C$29.8B)",
-   "rate": "25–50%",
+   "rate": "25%",
    "rateNum": 0.25,
    "usmcaExempt": "no",
    "businesses": [
     "steel",
-    "aluminum",
-    "machinery",
-    "electronics"
+    "aluminum"
    ],
-   "verified": false,
-   "sourceUrl": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2025-95/FullText.html"
+   "verified": true,
+   "sourceUrl": "https://gazette.gc.ca/rp-pr/p2/2025/2025-03-26/html/sor-dors95-eng.html"
   },
   {
    "id": "us-232-autos",
@@ -98,7 +101,7 @@
    "businesses": [
     "autos"
    ],
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2025/04/03/2025-05930/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states"
   },
   {
@@ -109,12 +112,12 @@
    "measure": "Canadian counter-tariffs on U.S. autos",
    "rate": "25%",
    "rateNum": 0.25,
-   "usmcaExempt": "no",
+   "usmcaExempt": "partial",
    "businesses": [
     "autos"
    ],
-   "verified": false,
-   "sourceUrl": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2025-118/FullText.html"
+   "verified": true,
+   "sourceUrl": "https://gazette.gc.ca/rp-pr/p2/2025/2025-04-23/html/sor-dors118-eng.html"
   },
   {
    "id": "us-232-metals-50",
@@ -129,13 +132,13 @@
     "steel",
     "aluminum"
    ],
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2025/06/09/2025-10524/adjusting-imports-of-aluminum-and-steel-into-the-united-states"
   },
   {
    "id": "us-ieepa-35",
    "date": "2025-08-01",
-   "end": "2026-02-20",
+   "end": "2026-02-24",
    "imposedBy": "US",
    "kind": "tariff",
    "measure": "IEEPA rate raised on non-USMCA goods",
@@ -143,7 +146,7 @@
    "rateNum": 0.35,
    "usmcaExempt": "yes",
    "businesses": "all",
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2025/08/06/2025-14999/amendment-to-duties-to-address-the-flow-of-illicit-drugs-across-our-northern-border"
   },
   {
@@ -158,12 +161,12 @@
    "businesses": [
     "critmin"
    ],
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2025/08/05/2025-14893/adjusting-imports-of-copper-into-the-united-states"
   },
   {
    "id": "us-lumber-adcvd",
-   "date": "2025-08-08",
+   "date": "2025-08-12",
    "imposedBy": "US",
    "kind": "tariff",
    "measure": "Softwood lumber anti-dumping & countervailing duties raised",
@@ -173,8 +176,9 @@
    "businesses": [
     "lumber"
    ],
-   "verified": false,
-   "sourceUrl": null
+   "verified": true,
+   "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15306/certain-softwood-lumber-products-from-canada-final-results-and-rescission-in-part-of-the",
+   "end": "2026-10-19"
   },
   {
    "id": "ca-counter-relief",
@@ -182,8 +186,8 @@
    "imposedBy": "CA",
    "kind": "relief",
    "measure": "Canada drops counter-tariffs except steel, aluminum, autos",
-   "rate": "0% for compliant goods",
-   "usmcaExempt": "yes",
+   "rate": "Removed",
+   "usmcaExempt": "n/a",
    "businesses": [
     "beverages",
     "produce",
@@ -196,15 +200,15 @@
     "electronics",
     "woodprod"
    ],
-   "verified": false,
-   "sourceUrl": null
+   "verified": true,
+   "sourceUrl": "https://gazette.gc.ca/rp-pr/p2/2025/2025-09-10/html/sor-dors181-eng.html"
   },
   {
    "id": "us-232-wood",
    "date": "2025-10-14",
    "imposedBy": "US",
    "kind": "tariff",
-   "measure": "Section 232 tariffs on lumber, cabinets & furniture",
+   "measure": "Section 232 tariffs on lumber, cabinets & upholstered furniture",
    "rate": "10% lumber; 25% furniture",
    "rateNum": 0.1,
    "usmcaExempt": "no",
@@ -212,7 +216,7 @@
     "lumber",
     "woodprod"
    ],
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2025/10/06/2025-19482/adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united-states"
   },
   {
@@ -224,8 +228,8 @@
    "rate": "IEEPA tariffs end",
    "usmcaExempt": "n/a",
    "businesses": "all",
-   "verified": false,
-   "sourceUrl": "https://www.congress.gov/crs-product/LSB11398"
+   "verified": true,
+   "sourceUrl": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf"
   },
   {
    "id": "us-122",
@@ -238,7 +242,7 @@
    "rateNum": 0.1,
    "usmcaExempt": "yes",
    "businesses": "all",
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems"
   },
   {
@@ -247,10 +251,10 @@
    "imposedBy": "US",
    "kind": "policy",
    "measure": "USMCA review: U.S. declines to extend; annual reviews begin",
-   "rate": "—",
+   "rate": "No tariff change",
    "usmcaExempt": "n/a",
    "businesses": "all",
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-usmca-joint-review"
   },
   {
@@ -263,7 +267,7 @@
    "rateNum": 0.1,
    "usmcaExempt": "yes",
    "businesses": "all",
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2026/07/28/2026-15274/actions-by-the-united-states-in-the-investigations-under-section-301-of-the-trade-act-of-1974-of-the"
   },
   {
@@ -271,16 +275,23 @@
    "date": "2026-08-22",
    "imposedBy": "US",
    "kind": "tariff",
-   "measure": "Section 338 tariffs on Canadian alcohol, dairy & motor vehicles",
+   "measure": "Section 338 tariffs on a broad list of Canadian goods",
    "rate": "50%",
    "rateNum": 0.5,
    "usmcaExempt": "no",
    "businesses": [
     "beverages",
     "dairy",
-    "autos"
+    "agother",
+    "woodprod",
+    "paper",
+    "consumer",
+    "electronics",
+    "machinery",
+    "chemicals",
+    "plastics"
    ],
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2026/07/23/2026-14997/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united"
   },
   {
@@ -310,7 +321,7 @@
     "mfgother",
     "plastics"
    ],
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.canada.ca/en/department-finance/news/2026/08/list-of-products-from-the-united-states-subject-to-counter-tariffs-effective-september-8-2026.html"
   },
   {
@@ -318,17 +329,32 @@
    "date": "2026-09-29",
    "imposedBy": "US",
    "kind": "tariff",
-   "measure": "U.S. import bans on certain Canadian alcohol, dairy & vehicles",
+   "measure": "U.S. bans Canadian alcohol, whey, molasses, large motorcycles",
    "rate": "Ban",
    "rateNum": 1,
    "usmcaExempt": "no",
    "businesses": [
     "beverages",
     "dairy",
-    "autos"
+    "agother"
    ],
-   "verified": false,
+   "verified": true,
    "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18835/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued"
+  },
+  {
+   "id": "us-lumber-adcvd-2026",
+   "date": "2026-10-19",
+   "imposedBy": "US",
+   "kind": "tariff",
+   "measure": "Softwood lumber anti-dumping & countervailing duties lowered",
+   "rate": "~25% combined",
+   "rateNum": 0.25,
+   "usmcaExempt": "no",
+   "businesses": [
+    "lumber"
+   ],
+   "verified": true,
+   "sourceUrl": "https://www.federalregister.gov/documents/2026/10/19/2026-21296/certain-softwood-lumber-products-from-canada-final-results-of-antidumping-duty-administrative-review"
   }
  ]
 }

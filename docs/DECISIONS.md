@@ -34,7 +34,7 @@ Related docs:
 
 ### D3. All 10 jurisdictions get the same 2-page US Letter fact sheet, Oct 2026
 - **Why:** PNWER confirmed it wants all 10, as 2-page PDFs. WA, ID, BC and AB carry an "in-depth" tag because the written assessment covers them in more detail.
-- **Tradeoff:** the territories (YT, NT) have very thin data, so some of their boxes show "—" or "not published".
+- **Tradeoff:** the territories (YT, NT) have very thin data, so some of their boxes show "n/a" or "not published".
 - **How it's enforced:** `prototype/scripts/check-factsheets.sh` fails if any sheet spills past 2 pages. Run it after changing labels or data.
 
 ### D4. Sectors and businesses come from one shared file: `prototype/src/data/sectors.json`, Oct 2026
@@ -136,7 +136,7 @@ Related docs:
   - Canadian **imports are recorded by province of clearance**, which can differ from where goods are used. This mostly affects Alberta and the territories.
 - **Currency:** provincial values are converted from CAD to USD using each month's Bank of Canada average rate (FXMUSDCAD).
 - **Time window:**
-  - "Last 12 months" ends with the latest month **both** countries have published (currently August 2026, about 5–6 weeks behind).
+  - "Last 12 months" ends with the latest month **both** countries have published (shown on every page; usually 5–6 weeks behind).
   - Annual figures use full calendar years only.
 - **Rules learned from the previous cohort's errors:**
   - Use one product level per query (no HS4 + HS6 double counting).

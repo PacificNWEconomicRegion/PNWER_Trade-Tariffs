@@ -13,7 +13,7 @@ interface Props {
 }
 
 function Change({ value }: { value: number | null }) {
-  if (value === null) return <span className="muted-dash" title="No trade in 2024 to compare with">—</span>
+  if (value === null) return <span className="muted-dash" title="No trade in 2024 to compare with">n/a</span>
   return <span className={value < 0 ? 'down' : 'up'}>{signedPct(value)}</span>
 }
 

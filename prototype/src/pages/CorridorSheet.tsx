@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { CartesianGrid, ComposedChart, Legend, Line, ReferenceArea, XAxis, YAxis } from 'recharts'
 import { ChartCard } from '../components/ChartCard'
 import { Stat } from '../components/Stat'
-import { SHEET_CREDIT, SITE_TITLE } from '../config'
+import { ORG_LOGO, SHEET_CREDIT, SITE_TITLE } from '../config'
 import { lastUpdated } from '../data'
 import { integration, loadCorridors, loadPair, sum12, type CorridorBundle, type CorridorIndex, type CorridorPair } from '../data/corridors'
 import { compare, loadRegional, type RegionalBundle } from '../data/regional'
@@ -93,7 +93,10 @@ function Header({ title, sub, tags }: { title: string; sub: string; tags?: strin
   return (
     <header className="sheet-head">
       <div className="sheet-kicker">
-        <span>{SITE_TITLE} · Corridor fact sheet</span>
+        <span className="sheet-brand">
+          <img className="sheet-logo" src={ORG_LOGO.src} alt={ORG_LOGO.alt} />
+          {SITE_TITLE} · Corridor fact sheet
+        </span>
         <span className="sheet-kicker-right">
           {lastUpdated && <span>Updated {dateLabel(lastUpdated)}</span>}
           <span className="badge badge-real">Official data · sources below</span>
@@ -131,13 +134,13 @@ function PageOne({ ix, pair, p, s }: { ix: CorridorIndex; pair: CorridorPair; p:
       <Header title={`${ix.provinces[p]} ↔ ${ix.states[s]}`} sub={`Trade both ways over the 12 months to ${month(lastM)}, in U.S. dollars (US$).`}
         tags={['Cross-border corridor', `Trade data through ${month(lastM)}`, 'All amounts in US$']} />
       <div className="stat-row">
-        <Stat label={`${P} → ${S}`} value={e12 === null ? '—' : usd(e12)} note={`${signedPct(ch(e12, sum12(ix, exp, then)) ?? 0, 0)} vs 12 months to ${month(ix.months[then])}`}
+        <Stat label={`${P} → ${S}`} value={e12 === null ? 'n/a' : usd(e12)} note={`${signedPct(ch(e12, sum12(ix, exp, then)) ?? 0, 0)} vs 12 months to ${month(ix.months[then])}`}
           tone={(ch(e12, sum12(ix, exp, then)) ?? 0) < 0 ? 'down' : 'up'} />
-        <Stat label={`${S} → ${P}`} value={i12 === null ? '—' : usd(i12)} note={`${signedPct(ch(i12, sum12(ix, imp, then)) ?? 0, 0)} vs 12 months to ${month(ix.months[then])}`}
+        <Stat label={`${S} → ${P}`} value={i12 === null ? 'n/a' : usd(i12)} note={`${signedPct(ch(i12, sum12(ix, imp, then)) ?? 0, 0)} vs 12 months to ${month(ix.months[then])}`}
           tone={(ch(i12, sum12(ix, imp, then)) ?? 0) < 0 ? 'down' : 'up'} />
-        <Stat label="Supply-chain integration score" value={g.last12 === null ? '—' : g.last12.toFixed(2)}
+        <Stat label="Supply-chain integration score" value={g.last12 === null ? 'n/a' : g.last12.toFixed(2)}
           note={firstYear ? `${firstYear[0]}: ${firstYear[1]!.toFixed(2)} · 1 = same goods both ways` : '1 = same goods both ways'} />
-        <Stat label={`${S}’s share of ${P}’s U.S. exports`} value={e12 === null || !us ? '—' : pct(e12 / us, 1)} note="last 12 months" />
+        <Stat label={`${S}’s share of ${P}’s U.S. exports`} value={e12 === null || !us ? 'n/a' : pct(e12 / us, 1)} note="last 12 months" />
       </div>
       <ChartCard title={`${P} ↔ ${S} since 1990`} subtitle="12-month totals each way, US$, not adjusted for inflation. Shaded: before NAFTA, NAFTA (1994), USMCA (July 2020), tariff era (March 2025)."
         source="Adapted from Statistics Canada, table 12-10-0099-01">
@@ -229,7 +232,7 @@ function PageTwo({ ix, pair, p, s, regional }: { ix: CorridorIndex; pair: Corrid
                   <td className="r">{signedPct(r.hitChange, 0)}</td>
                   <td className="r">{signedPct(r.otherChange, 0)}</td>
                   <td className="r num-cell">{signedPct(r.effect, 0)}</td>
-                  <td className="r">{r.preTrend === null ? '—' : `${signedPct(r.preTrend, 0)}${Math.abs(r.preTrend) > 0.1 ? '†' : ''}`}</td>
+                  <td className="r">{r.preTrend === null ? 'n/a' : `${signedPct(r.preTrend, 0)}${Math.abs(r.preTrend) > 0.1 ? '†' : ''}`}</td>
                 </tr>
               ))}
             </tbody>
@@ -263,7 +266,7 @@ function PageTwo({ ix, pair, p, s, regional }: { ix: CorridorIndex; pair: Corrid
   )
 }
 
-/** B.C.–Washington and B.C.–Idaho: crossings, Canadians driving home, and gas through the corridor's crossing. */
+/** B.C.–Washington and B.C.–Idaho: crossings, Canadians crossing by car, and gas through the corridor's crossing. */
 function Border({ d, s }: { d: RegionalBundle['dataset']; s: string }) {
   const t = d.travellers
   const ports = Object.keys(t.ports).filter((g) => t.ports[g].facing === s)
@@ -278,7 +281,7 @@ function Border({ d, s }: { d: RegionalBundle['dataset']; s: string }) {
   return (
     <ChartCard title="At the border" source="Statistics Canada 24-10-0053; BTS Border Crossing Entry Data; EIA natural gas imports">
       <dl className="facts">
-        <dt>Canadians driving home through the {ports.length} B.C. crossings facing {d.states[s]}, {month(t.lastMonth)}</dt>
+        <dt>Canadians crossing the U.S.–Canada border by car at {d.states[s]} border crossings, {month(t.lastMonth)}</dt>
         <dd>{num(cars.now)} <span className="dd-note">{cars.before ? `${signedPct(cars.now / cars.before - 1, 0)} vs ${month(compare(t.months, undefined, t.lastMonth).then)}` : ''}</span></dd>
         <dt>Trucks entering {d.states[s]} from Canada, {month(c.lastMonth)}</dt>
         <dd>{num(tNow)} <span className="dd-note">{tBefore ? `${signedPct(tNow / tBefore - 1, 0)} vs ${month(compare(c.months, undefined, c.lastMonth).then)}` : ''}</span></dd>

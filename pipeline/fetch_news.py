@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
-from common import DATA_DIR, SESSION, log
+from common import DATA_DIR, SESSION, log, no_em_dash
 
 KEEP_DAYS = 120
 TODAY = date.today()
@@ -200,6 +200,7 @@ def main() -> None:
         seen_title.add(key)
         kept.append(it)
 
+    kept = no_em_dash(kept)  # headlines copied from official feeds often carry em dashes
     path = DATA_DIR / "news.json"
     old = json.loads(path.read_text())["items"] if path.exists() else None
     if old == kept:

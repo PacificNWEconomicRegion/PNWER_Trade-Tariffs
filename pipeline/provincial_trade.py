@@ -19,6 +19,8 @@ import time
 import urllib.request
 from datetime import datetime, timezone
 
+from common import no_em_dash
+
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://www150.statcan.gc.ca/t1/wds/rest/"
 SOURCE = "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210017501"
@@ -50,7 +52,7 @@ LIMITATIONS = [
 
 
 def dumps(value: object) -> str:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return json.dumps(no_em_dash(value), ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
 def digest(content: bytes) -> str:
@@ -202,7 +204,7 @@ def csv_bytes(rows: list[dict]) -> bytes:
     stream = io.StringIO(newline="")
     writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
     writer.writeheader()
-    writer.writerows(rows)
+    writer.writerows(no_em_dash(list(rows)))
     return stream.getvalue().encode("utf-8")
 
 

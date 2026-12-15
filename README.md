@@ -4,7 +4,7 @@ A Northeastern University, Seattle student project with **PNWER (Pacific NorthWe
 - **U.S. states:** Washington, Oregon, Idaho, Montana, Alaska
 - **Canadian provinces and territories:** British Columbia, Alberta, Saskatchewan, Yukon, Northwest Territories
 
-This repo holds the **Cross-Border Trade & Tariff Explorer**, a website prototype with two parts:
+This repo holds the **Cross-Border Trade & Tariff Explorer**, a website with two main parts:
 - A small dashboard where you pick a sector or business and a jurisdiction.
 - A **2-page fact sheet** you can download as a PDF.
 
@@ -14,8 +14,8 @@ This repo holds the **Cross-Border Trade & Tariff Explorer**, a website prototyp
 
 > **Data status.**
 > - **Real:** all figures come from official public sources: U.S. Census Bureau, BLS, BEA, Statistics Canada and Bank of Canada. Each section names its source and year.
-> - **Still placeholders:** the "What businesses are saying" quotes, until PNWER provides real stakeholder input.
-> - **Tariff timeline:** events link to their official source and show as "unverified" until a teammate checks them.
+> - **Business quotes:** the "What businesses are saying" box on fact sheets is switched off until PNWER gathers real stakeholder quotes (`SHOW_BUSINESS_QUOTES` in `prototype/src/config.ts`).
+> - **Tariff timeline:** every event links to its official source and was checked against it in December 2026. A new event shows as "unverified" until someone checks it and sets `verified` to `true`.
 > - **Before you cite a number:** read [docs/DECISIONS.md](docs/DECISIONS.md). It explains every method and limitation.
 
 ---
@@ -105,7 +105,7 @@ Run these inside `prototype/`.
 
 ## Census API key (for running the data pipeline yourself)
 
-The prototype runs without any keys. When we start pulling real data from the U.S. Census Bureau:
+The website itself needs no keys; only the data pipeline does:
 
 1. Each person gets their own free key at https://api.census.gov/data/key_signup.html and clicks the activation link in the email.
 2. Create a file called `prototype/.env.local` containing:
@@ -130,7 +130,7 @@ prototype/
       tariff-events.json  curated tariff timeline (edit by hand, with sources)
       real.json       real trade data (written by pipeline/build.py)
       news.json       updates feed (written by pipeline/fetch_news.py)
-      mock.json       generated sample data for sections not yet real (run npm run mock)
+      mock.json       fallback sample data, used only if a real data file is missing
       index.ts        the only place the screens read data from
     index.css         all styling (minimal, PNWER blue palette)
   scripts/            sample-data generator, 2-page fit check

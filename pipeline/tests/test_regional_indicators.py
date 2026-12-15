@@ -97,7 +97,7 @@ class Headlines(unittest.TestCase):
         h = r.headlines(d)
         self.assertEqual([x["change"] for x in h["WA"]], [-0.25, -0.1])
         self.assertEqual([x["change"] for x in h["ID"]], [-0.5, -0.5])
-        self.assertIn("Douglas", h["WA"][0]["text"])
+        self.assertEqual(h["WA"][0]["text"], "Canadians crossing the U.S.–Canada border by car at Washington border crossings")
 
     def test_energy_shares_are_parts_of_a_whole(self):
         d = {"travellers": {"months": r.month_window("2026-08", 36), "lastMonth": "2026-08", "bcTotal": "246", "series": {}, "ports": {}},

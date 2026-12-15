@@ -27,7 +27,7 @@ import {
   trade,
   twoWay,
 } from '../data'
-import { BUSINESS_BY_ID, JURISDICTION_BY_ID, JURISDICTIONS, SECTOR_BY_ID, SECTORS, SOURCES } from '../data/reference'
+import { BUSINESS_BY_ID, JURISDICTION_BY_ID, JURISDICTIONS, SECTOR_BY_ID, SECTORS, SOURCES, TARIFF_EVENTS } from '../data/reference'
 import type { JurisdictionId, ScopeId, SectorId } from '../data/types'
 import { DIV_STOPS, SEQ_STOPS, diverging, gradientCss, sequential } from '../lib/color'
 import { compactNum, money, pct, signedPct } from '../lib/format'
@@ -290,7 +290,11 @@ export function Dashboard() {
             ))}
           </ul>
         )}
-        <p>Policy events are compiled from public reporting and still need to be checked against official sources.</p>
+        <p>
+          {TARIFF_EVENTS.every((e) => e.verified)
+            ? 'Each tariff and policy event links to the official source it was checked against.'
+            : 'Tariff and policy events marked “unverified” have not yet been checked against their official source.'}
+        </p>
         <CreditLine />
       </footer>
     </div>

@@ -95,6 +95,19 @@ select {
   border-bottom: 1px solid var(--line);
 }
 
+.site-brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.site-logo {
+  height: 44px;
+  width: auto;
+  flex: none;
+}
+
 .site-title {
   font-family: var(--serif);
   font-size: 24px;
@@ -1332,6 +1345,17 @@ input[type='search'] {
 .sheet-kicker .badge {
   letter-spacing: 0.02em;
   text-transform: none;
+}
+
+.sheet-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-logo {
+  height: 20px;
+  width: auto;
 }
 
 .sheet-head h1 {

@@ -2,7 +2,7 @@
 "If USMCA ends" sections.
 
 1. What Canadian goods actually pay today: national imports from Canada by HS4,
-   last 12 months — value, dutiable value and calculated duty. This captures every
+   last 12 months: value, dutiable value and calculated duty. This captures every
    U.S. tariff in force during the period (Section 232, 301, 338, IEEPA while it
    lasted) as actually collected.
 2. What they would pay without USMCA: the average duty the U.S. collected on the

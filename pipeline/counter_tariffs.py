@@ -25,7 +25,7 @@ import pandas as pd
 import requests
 
 import fetch_cimt
-from common import DATA_DIR, PROVINCES, US_STATES, business_of, log, scopes
+from common import DATA_DIR, PROVINCES, US_STATES, business_of, log, no_em_dash, scopes
 from names import PROVINCE_NAMES, STATE_NAMES
 
 MEASURES = DATA_DIR / "canada-countermeasures.json"
@@ -192,7 +192,7 @@ def main() -> int:
         "jurisdictions": {j: jurisdiction(j, df, hit, names) for j in US_STATES + PROVINCES},
         "checks": checks,
     }
-    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    OUT.write_text(json.dumps(no_em_dash(out), indent=1, ensure_ascii=False) + "\n")
     for j in US_STATES + PROVINCES:
         a = out["jurisdictions"][j]["scopes"]["all"]
         log(f"  {j}: US${a['duties']}M a year on US${a['covered']}M of listed goods (of US${a['trade']}M)")

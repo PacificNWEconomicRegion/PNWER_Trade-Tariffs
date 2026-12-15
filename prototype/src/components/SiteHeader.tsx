@@ -1,14 +1,17 @@
 import { Link, NavLink } from 'react-router-dom'
-import { SITE_CREDIT_SCHOOL, SITE_CREDIT_SHOW_HEADER, SITE_TAGLINE, SITE_TITLE } from '../config'
+import { ORG_LOGO, SITE_CREDIT_SCHOOL, SITE_CREDIT_SHOW_HEADER, SITE_TAGLINE, SITE_TITLE } from '../config'
 import { allReal, realSections, updatedLine } from '../data'
 
 export function SiteHeader({ updatedText }: { updatedText?: string } = {}) {
   return (
     <header className="site-head">
       <div className="site-brand">
-        <Link to="/" className="site-title">
-          {SITE_TITLE}
-        </Link>
+        <div className="site-brand-row">
+          <img className="site-logo" src={ORG_LOGO.src} alt={ORG_LOGO.alt} />
+          <Link to="/" className="site-title">
+            {SITE_TITLE}
+          </Link>
+        </div>
         <p className="site-tagline">{SITE_TAGLINE}</p>
         {SITE_CREDIT_SHOW_HEADER && (
           <p className="site-tagline site-tagline-credit">

@@ -13,7 +13,8 @@
     "test:regional": "node --import tsx --test tests/regional.test.ts",
     "test:corridors": "node --import tsx --test tests/corridors.test.ts",
     "test:counter-tariffs": "node --import tsx --test tests/counter-tariffs.test.ts",
-    "test:data": "node --import tsx --test tests/provincial.test.ts tests/regional.test.ts tests/corridors.test.ts tests/counter-tariffs.test.ts"
+    "test:data": "node --import tsx --test tests/provincial.test.ts tests/regional.test.ts tests/corridors.test.ts tests/counter-tariffs.test.ts tests/no-em-dash.test.ts",
+    "test:no-em-dash": "node --import tsx --test tests/no-em-dash.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
