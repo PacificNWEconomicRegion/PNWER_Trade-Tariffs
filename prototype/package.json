@@ -17,7 +17,6 @@
     "test:no-em-dash": "node --import tsx --test tests/no-em-dash.test.ts"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
     "d3-geo": "^3.1.1",
     "html-to-image": "^1.11.13",
     "react": "^19.2.8",

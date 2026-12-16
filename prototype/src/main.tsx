@@ -1,13 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
-    {/* Vercel Web Analytics: counts page views, no cookies. Works only while the site is hosted on Vercel. */}
-    <Analytics />
   </StrictMode>,
 )
