@@ -53,16 +53,14 @@ jobs:
           npm run test:provincial
           npm run build
       - name: Publish verified data snapshot
-        env:
-          COMMIT_EMAIL: ${{ vars.COMMIT_EMAIL }}
         run: |
           git add prototype/public/data/provincial/
           if git diff --cached --quiet; then
             echo 'No data revisions; latest verified version retained.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git -c user.name="${{ github.repository_owner }}" \
-              -c user.email="${COMMIT_EMAIL:-${{ github.repository_owner }}@users.noreply.github.com}" \
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Refresh verified provincial data ($(date -u +%Y-%m-%d))"
           # The existing refresh job shares this lock. Rebase also handles normal team commits.
           git fetch origin main

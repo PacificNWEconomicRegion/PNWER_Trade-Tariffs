@@ -1,6 +1,6 @@
 # Provincial exports: collection → checks → tables → checks → presentation
 
-The **Data & verification** navigation item opens `/data`, within the existing React/Vercel site. It covers BC and Alberta monthly domestic exports to the United States and all countries for 36 months, across the all-goods total and 12 mutually exclusive NAPCS product groups. It does not replace the existing HS-based cross-border explorer or claim these broad groups are tariff lines.
+The **Data & verification** navigation item opens `/data`, within the existing React site. It covers BC and Alberta monthly domestic exports to the United States and all countries for 36 months, across the all-goods total and 12 mutually exclusive NAPCS product groups. It does not replace the existing HS-based cross-border explorer or claim these broad groups are tariff lines.
 
 ## Files and responsibilities
 
@@ -117,11 +117,11 @@ Replay verifies original response hashes and request payloads. A modified captur
 
 The new workflow runs daily at **17:41 UTC**, and can also be triggered manually. It re-fetches the entire 36-month window every time, so historical revisions can be detected even when the latest month has not changed. It requires no Census key. It shares the existing workflow's `refresh` concurrency group, avoiding concurrent automated writers.
 
-The workflow runs pipeline tests, fetches/validates data, runs browser-data tests and builds the website before committing publication files to `main`. It uses the existing `COMMIT_EMAIL` repository variable when set, or the repository owner's GitHub no-reply address. Check the Vercel project's Git integration and commit-author requirements using the same owner configuration as the existing refresh job. If repository protection prohibits direct automation pushes, change the publication step to your team's PR-based publication process; do not weaken protection.
+The workflow runs pipeline tests, fetches/validates data, runs browser-data tests and builds the website before committing publication files to `main`. It commits as the GitHub Actions bot, like the existing refresh job. If repository protection prohibits direct automation pushes, change the publication step to your team's PR-based publication process; do not weaken protection.
 
 Each dataset is stored under an immutable content-derived version directory. The `latest.json` pointer is replaced only after all files pass validation. The React page resolves that pointer first, loads its matching version and verifies the downloaded dataset hash. A failed fetch or checksum does not substitute mock values. It displays an error and offers a retry. An unchanged refresh preserves the published pointer and timestamps, while archiving its raw retrieval separately.
 
-Failed runs leave `failure.json` in the raw run and do not commit a replacement dataset. Enable GitHub Actions failure notifications for the people maintaining the source. The run summary and evidence artifact are available on success/failure. A failed refresh retains the previously deployed version. A successful data commit follows the existing Vercel Git deployment path.
+Failed runs leave `failure.json` in the raw run and do not commit a replacement dataset. Enable GitHub Actions failure notifications for the people maintaining the source. The run summary and evidence artifact are available on success/failure. A failed refresh retains the previously deployed version. A successful data commit is deployed by Cloudflare Pages like any other commit to `main`.
 
 Artifacts are retained for **90 days**, not forever. Download them before expiry for submitted research, or configure durable object storage if permanent audit evidence is required. Published data versions remain in Git. A scheduler that is disabled cannot report its own failure: for long-term unattended operation, add an external last-success monitor. The page flags monthly data older than 100 days, but this alone does not establish that the scheduler is healthy.
 

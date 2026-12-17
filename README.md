@@ -8,7 +8,7 @@ This repo holds the **Cross-Border Trade & Tariff Explorer**, a website with two
 - A small dashboard where you pick a sector or business and a jurisdiction.
 - A **2-page fact sheet** you can download as a PDF.
 
-**Live site:** https://pnwer-trade-tariffs.vercel.app
+**Live site:** https://pnwer-trade-tariffs.pages.dev (hosted free on Cloudflare Pages)
 
 **New to the project?** Read the [team guide](docs/WEBSITE_GUIDE.md) (everything on the website, every number, common tasks) and the [decision log](docs/DECISIONS.md) (why things are done this way).
 
@@ -95,7 +95,7 @@ Run these inside `prototype/`.
   - refreshes the news,
   - opens a `tariff-watch` issue for each new U.S. tariff action on Canada,
   - rebuilds the trade data when a new month is published.
-- Changes are committed to `main`, and **Vercel redeploys the site automatically**.
+- Changes are committed to `main`, and **Cloudflare Pages redeploys the site automatically**.
 - To run it by hand: GitHub → **Actions** → *Refresh data and news* → **Run workflow**.
 - **Every pull request** runs *Check pipeline and site* (`.github/workflows/check.yml`): all tests, lint and the build. A failed daily run or build never reaches the live site; to roll back a bad deploy or change, see *If something breaks* in the [team guide](docs/WEBSITE_GUIDE.md).
 - **Hand-edited files** (edit them through a pull request):

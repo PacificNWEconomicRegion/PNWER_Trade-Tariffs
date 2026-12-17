@@ -1,6 +1,6 @@
 # Cross-Border Trade & Tariff Explorer: team guide
 
-**Live site:** https://pnwer-trade-tariffs.vercel.app
+**Live site:** https://pnwer-trade-tariffs.pages.dev
 **Repo:** https://github.com/PacificNWEconomicRegion/PNWER_Trade-Tariffs
 
 This guide explains everything on the website: what each part shows, where the numbers come from, how it stays up to date, and how to make common changes. Two other docs go deeper:
@@ -397,11 +397,13 @@ Added by a teammate in Nov 2026 for B.C. and Alberta (PR #6); Washington and Ida
 3. **Checks whether a new month of trade data is out.** If it is, it rebuilds all the data: trade, jobs, GDP, duties and the scenario (`real.json`). The build runs its checks first and won't publish if any fail. If Statistics Canada or Census is down that day, it keeps the current data, shows a warning on the run, and tries again tomorrow.
 4. **Refreshes the `/data` datasets** (Washington/Idaho indicators, the cross-border corridors and the counter-tariff estimate). When a new month shows unusual corridor moves, it **opens a GitHub issue** labelled `trade-alert`.
 5. **Makes sure the website still builds.**
-6. **Commits any changes.** Vercel then redeploys the live site automatically, within a couple of minutes.
+6. **Commits any changes.** Cloudflare Pages then redeploys the live site automatically, within a couple of minutes.
 
 **Running it by hand:** GitHub → **Actions** → *Refresh data and news* → **Run workflow**. Tick *Rebuild trade data* to force a full rebuild; it takes 30–60 minutes.
 
-**Preview links:** every pull request gets its own preview link from Vercel, posted as a comment on the PR. Anyone can open it.
+**Preview links:** Cloudflare Pages builds every pull request from a branch of this repo and links its preview on the PR. Anyone can open it.
+
+**Hosting:** the site is on **Cloudflare Pages** (free plan), in PNWER's Cloudflare account, project `pnwer-trade-tariffs`. It builds from `main` with root directory `prototype`, build command `npm run build`, output folder `dist` and `NODE_VERSION` = `22`. Nothing else is needed: the API keys are only used by GitHub Actions, never by the website.
 
 **What the build checks before publishing:**
 - Product rows add up to the official totals.
@@ -427,14 +429,14 @@ You need Node.js 20.19+ or 22.12+ (22 LTS recommended). Full setup is in the [RE
 ### Make any change
 1. Create a branch: `git checkout -b your-name/what-you-are-changing`.
 2. Edit, then run `npm run test:data`, `npm run lint` and `npm run build` inside `prototype/` (and `python -m unittest discover -s pipeline/tests` if you changed the pipeline). They must pass. Don't use em dashes in any text or data: a test fails if one appears, and the pipeline removes them from everything it publishes.
-3. Push and open a pull request. GitHub runs **Check pipeline and site** (all tests, lint and the build) on it; it must be green. Check the Vercel preview link on the PR.
+3. Push and open a pull request. GitHub runs **Check pipeline and site** (all tests, lint and the build) on it; it must be green. Check the Cloudflare preview link on the PR.
 4. Merge when someone has reviewed it. If something goes wrong after merging, see *If something breaks* below.
 
 **Never commit API keys or anyone's personal details. The repo is public.**
 
 ### If something breaks (rolling back)
 
-**First, what can't break the live site:** if the daily job fails (a source is down, a check fails, the tests or the build fail), it doesn't commit anything, so the live site keeps the last good version. If a Vercel build fails, Vercel never puts it live. Either way you just get a red X (and an email to the repo owner).
+**First, what can't break the live site:** if the daily job fails (a source is down, a check fails, the tests or the build fail), it doesn't commit anything, so the live site keeps the last good version. If a Cloudflare build fails, Cloudflare never puts it live. Either way you just get a red X (and an email to the repo owner).
 
 **The daily job failed (red X on *Refresh data and news*):**
 1. Open the run (GitHub → **Actions**) and read the failed step. A source being down shows as a warning, not a failure, and fixes itself the next day.
@@ -442,22 +444,21 @@ You need Node.js 20.19+ or 22.12+ (22 LTS recommended). Full setup is in the [RE
 3. To stop it running while you fix things: **Actions** → *Refresh data and news* → **⋯** → **Disable workflow**. Turn it back on (**Enable workflow**) when you're done.
 
 **The live site is broken or shows wrong numbers after a deploy:**
-1. **Fastest, seconds:** Vercel → the project → **Deployments** → the last good **Production** deployment → **⋯** → **Instant Rollback**. On the free plan you can only go back to the deployment just before the current one; for anything older, use `git revert` below.
-2. **Don't forget:** after a rollback, Vercel **stops putting new pushes live** until you promote a deployment again. When the fix is pushed and its deployment looks right, **Promote** it; that turns automatic deploys back on.
-3. Then undo the cause with `git revert` (next), so the bad change isn't deployed again.
+1. **Fastest, seconds:** Cloudflare dashboard → **Workers & Pages** → **pnwer-trade-tariffs** → **Deployments** → the last good **Production** deployment → **⋯** → **Rollback to this deployment**.
+2. **Then undo the cause** with `git revert` (next). The next commit to `main`, including the daily data commit, goes live as usual and replaces the rollback, so the bad change would come back otherwise. If the fix will take a while, disable the daily job (above) too.
 
 **Undo a bad change (code or data), however old:**
 ```bash
 git pull
 git log --oneline                # find the commit that caused it
 git revert <commit>              # makes a new commit that undoes it
-git push                         # Vercel redeploys in a couple of minutes
+git push                         # Cloudflare redeploys in a couple of minutes
 ```
 - Every day's data is a *Refresh data and news* commit, so reverting one restores the previous day's data. If the source still has the bad figures, the next daily run will bring them back; disable the workflow first (above) until the source is fixed.
-- To see the site at an older commit before reverting: open that commit on GitHub; Vercel's **Deployments** list also has a preview link for every past deployment.
+- To see the site at an older commit before reverting: open that commit on GitHub; Cloudflare's **Deployments** list also has a link to every past deployment.
 - **Never** `git push --force` to `main`, and never rewrite history: other people and the daily job build on it.
 
-**Before merging any change:** the pull request's **Check pipeline and site** must be green (all tests, lint, build), and the Vercel preview link should look right. For layout changes, also run the 2-page checks below.
+**Before merging any change:** the pull request's **Check pipeline and site** must be green (all tests, lint, build), and the Cloudflare preview link should look right. For layout changes, also run the 2-page checks below.
 
 ### Add a media article ("Team pick")
 Edit `prototype/src/data/news-curated.json` and add an entry to `items`:
@@ -530,6 +531,14 @@ When PNWER has real stakeholder quotes, replace the placeholder `quotes` in `pro
 
 ### Change the PNWER logo
 Replace `prototype/public/pnwer-logo.png` with the new file (a transparent PNG, trimmed to its edges). The header and every fact sheet pick it up.
+
+### See visitor numbers
+Cloudflare dashboard → **Workers & Pages** → **pnwer-trade-tariffs** → **Metrics** → **Web Analytics**. Turn it on once with **Enable**; it needs no code change and sets no cookies. Visits through the pnwer.org embed count too.
+
+### Use PNWER's own web address (for example trade.pnwer.org)
+1. Cloudflare dashboard → **Workers & Pages** → **pnwer-trade-tariffs** → **Custom domains** → **Set up a custom domain** → enter the address. Do this first.
+2. At PNWER's domain provider, add a **CNAME** record: name `trade`, value `pnwer-trade-tariffs.pages.dev`.
+3. Wait until Cloudflare shows the domain as **Active** (minutes to a few hours), then point the pnwer.org embed at the new address. The `pages.dev` address keeps working.
 
 ### Change or remove the team credit
 All the credit text is in `prototype/src/config.ts`: the team name (`SITE_CREDIT_TEAM`), the university name and link (`SITE_CREDIT_SCHOOL`), the student names (`TEAM_MEMBERS`) and the line on page 2 of every fact sheet (`SHEET_CREDIT`). Set `SITE_CREDIT_SHOW_HEADER` to `false` to hide the header line, set `SHEET_CREDIT` to `''` to hide the fact-sheet line, or empty the `TEAM_MEMBERS` list to drop the names. Run the fit check after changing `SHEET_CREDIT`.
@@ -628,7 +637,7 @@ Statistics Canada doesn't publish a U.S.-only figure by province.
 Not directly. U.S. figures count private payroll jobs; Canadian figures count all jobs, including self-employed.
 
 **Is there any sample or fake data left?**
-Only the "What businesses are saying" quotes. Everything else is official data. If a real section ever fails to load, the site falls back to sample data and clearly tags it "Sample".
+Not on the site. The "What businesses are saying" quotes are placeholders, so that box is switched off until PNWER gathers real ones. Everything shown is official data. If a real section ever fails to load, the site falls back to sample data and clearly tags it "Sample".
 
 **Where did the old "jobs supported by exports" number go?**
 We removed it. Every way to estimate it relied on paid models or assumptions we couldn't defend. See `DECISIONS.md` D19.

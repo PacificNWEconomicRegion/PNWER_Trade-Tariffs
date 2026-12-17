@@ -68,10 +68,14 @@ scripts/
 
 ## Deploying
 
-It's a static site with no server, so any static host works:
+The live site is on **Cloudflare Pages** (free plan), connected to `main`. Every commit to `main` redeploys it in a couple of minutes, and pull requests get a preview link. The project settings:
+- **Root directory:** `prototype`.
 - **Build command:** `npm run build`.
 - **Output folder:** `dist`.
-- **Page addresses:** `vercel.json` makes addresses like `/factsheet/WA/ag` work on Vercel. Cloudflare Pages does the same automatically.
+- **Environment variable:** `NODE_VERSION` = `22`.
+- **Page addresses:** the site has no `404.html`, so Cloudflare Pages serves `index.html` for addresses like `/factsheet/WA/ag` and no config file is needed. Don't add a `404.html` to `public/`, or those links will break.
+
+It's a static site with no server, so any other static host works too with the same build command and output folder (it must send unknown addresses to `index.html`).
 
 The data keys (`CENSUS_API_KEY`, `EIA_API_KEY`) are only for the pipeline:
 - **Locally:** they live in `.env.local`, which is never committed.

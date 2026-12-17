@@ -2,7 +2,7 @@ name: Refresh data and news
 
 # Daily: refresh the news feed and check the Federal Register for new tariff actions.
 # When Census / Statistics Canada publish a new month, rebuild the trade data too.
-# Changes are committed to main, which makes Vercel redeploy the site.
+# Changes are committed to main, which makes Cloudflare Pages redeploy the site.
 on:
   schedule:
     - cron: "23 14 * * *" # 14:23 UTC = 7:23 a.m. Pacific (off the hour; GitHub delays top-of-hour jobs)
@@ -87,9 +87,7 @@ jobs:
             echo "Nothing changed."
             exit 0
           fi
-          # Vercel's free plan only deploys commits authored by the account owner,
-          # so the refresh commit uses the repo owner's GitHub no-reply address.
-          git -c user.name="${{ github.repository_owner }}" \
-              -c user.email="${{ vars.COMMIT_EMAIL }}" \
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Refresh data and news ($(date -u +%Y-%m-%d))"
           git push

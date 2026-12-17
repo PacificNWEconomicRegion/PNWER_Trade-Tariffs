@@ -100,17 +100,21 @@ Related docs:
   - A full rebuild downloads about 400 MB from Statistics Canada and takes 30–60 minutes. That's why it only runs when a new month is published.
   - GitHub disables scheduled jobs after 60 days with no repository activity. The daily news commits normally prevent that.
 
-### D11. Vercel's free (Hobby) plan for hosting
-- **Live site:** https://pnwer-trade-tariffs.vercel.app. Root directory: `prototype`.
-- **Decisions and why:**
-  - **Vercel Authentication is turned off** so teammates can open preview links without a Vercel account. The repo is public anyway.
-  - **The refresh job commits as the repo owner** (his GitHub no-reply address, stored in the repo variable `COMMIT_EMAIL`). Hobby only deploys commits authored by the account owner. We tested this, and the automated commit deployed.
-- **Tradeoff:**
-  - Hobby is for non-commercial use. If PNWER hosts the site officially or anyone is paid to work on it, move to Pro.
-  - Teammates' own commits *may* be blocked on Hobby (Vercel's docs are contradictory). If PR previews fail, merge PRs with a merge commit, or deploy from GitHub Actions with a Vercel token.
+### D11. Cloudflare Pages (free plan) for hosting
+- **Live site:** https://pnwer-trade-tariffs.pages.dev, in PNWER's Cloudflare account. It builds from `main`: root directory `prototype`, build command `npm run build`, output folder `dist`, `NODE_VERSION` = `22`.
+- **History:** the site started on Vercel's free (Hobby) plan. It moved to Cloudflare Pages in December 2026, when the repo moved to PNWER's GitHub organization.
+- **Why we moved:**
+  - Vercel's free plan is for personal, non-commercial use, so an organization's official site would need a paid plan. Cloudflare Pages' free plan has no such limit and needs no payment card.
+  - Some government networks block `vercel.app` addresses.
+  - Vercel's free plan only deploys commits by the account owner, so the daily jobs had to commit under one person's identity. Cloudflare builds every commit to `main`, so the daily jobs now commit as the GitHub Actions bot.
+- **Decisions:**
+  - No config file: the site has no `404.html`, so Cloudflare serves `index.html` for page addresses like `/factsheet/WA/ag`.
+  - Visitor numbers come from Cloudflare Web Analytics, which needs no code and sets no cookies.
+  - PNWER plans its own address (`trade.pnwer.org`), added in Cloudflare first, then as a CNAME at its domain provider. Steps are in the team guide.
+- **Tradeoff:** the free plan allows 500 builds a month, far more than the daily jobs and pull requests use.
 
 ### D12. A public repo, with care
-- **Decision:** client documents (project brief, project plan, PDFs) are git-ignored on purpose. The plan contains team names and a Drive link. API keys live only in `prototype/.env.local` and the GitHub secret `CENSUS_API_KEY`, never with a `VITE_` prefix (that would put them in the public JavaScript).
+- **Decision:** client documents (project brief, project plan, PDFs) are git-ignored on purpose. The plan contains team names and a Drive link. API keys live only in `prototype/.env.local` and the GitHub secrets `CENSUS_API_KEY` and `EIA_API_KEY`, never with a `VITE_` prefix (that would put them in the public JavaScript).
 - **Also:** commits carry no AI co-author lines (the user's choice).
 
 ### D13. Real data replaces sample data section by section
@@ -415,7 +419,7 @@ Related docs:
   - no NaN values;
   - phone width.
 - **`npm run build` and `npm run lint`** must pass before merging. **`check.yml`** runs every Python and data test, lint and the build on each pull request (and on any push to `main` by a person).
-- **Rolling back:** a failed daily run or Vercel build never reaches the live site. A bad deploy can be undone in seconds with Vercel's Instant Rollback, and any change with `git revert`; steps in the team guide, *If something breaks*.
+- **Rolling back:** a failed daily run or Cloudflare build never reaches the live site. A bad deploy can be undone in seconds with Cloudflare's rollback, and any change with `git revert`; steps in the team guide, *If something breaks*.
 
 ---
 
