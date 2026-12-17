@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "items": [
+  {
+   "id": "cba45a1fe15c",
+   "title": "President Trump Delivers Lasting Wins for American Farmers, Workers, and Businesses at the G20 Leaders’ Summit",
+   "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/december/president-trump-delivers-lasting-wins-american-farmers-workers-and-businesses-g20-leaders-summit",
+   "date": "2026-12-17",
+   "source": "USTR",
+   "kind": "official",
+   "jurisdictions": [],
+   "sectors": [
+    "ag",
+    "mfg"
+   ]
+  },
+  {
+   "id": "a08ca33ba377",
+   "title": "Fact Sheet: The United States and Colombia Reach a Framework for an Agreement on Reciprocal Trade",
+   "url": "https://ustr.gov/about/policy-offices/press-office/fact-sheets/2026/december/fact-sheet-united-states-and-colombia-reach-framework-agreement-reciprocal-trade",
+   "date": "2026-12-16",
+   "source": "USTR",
+   "kind": "official",
+   "jurisdictions": [],
+   "sectors": [
+    "ag",
+    "mfg",
+    "forest",
+    "metals",
+    "chem"
+   ]
+  },
+  {
+   "id": "d04ae126daf6",
+   "title": "Canada’s Trade Remedy System",
+   "url": "https://www.canada.ca/en/department-finance/news/2026/12/canadas-trade-remedy-system.html",
+   "date": "2026-12-16",
+   "source": "Finance Canada",
+   "kind": "official",
+   "jurisdictions": [],
+   "sectors": []
+  },
+  {
+   "id": "281946b6ab40",
+   "title": "CSMS # 70690087 - Information: Quota Bulletin 27-111 2027 USMCA Textiles TPL Mexico",
+   "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/436a527",
+   "date": "2026-12-16",
+   "source": "U.S. Customs and Border Protection",
+   "kind": "official",
+   "jurisdictions": [],
+   "sectors": [
+    "ag"
+   ]
+  },
   {
    "id": "87fbd9357508",
    "title": "CSMS # 70669374 - Information: Quota Bulletin 27-112 2027 USMCA Textile TPL Canada",
@@ -83,18 +134,6 @@
    "kind": "official",
    "jurisdictions": [],
    "sectors": []
-  },
-  {
-   "id": "13c8ac511cca",
-   "title": "Government of Canada commits financial support to Conifex Timber Inc.",
-   "url": "https://www.canada.ca/en/department-finance/news/2026/09/government-of-canada-commits-financial-support-to-conifex-timber-inc.html",
-   "date": "2026-09-18",
-   "source": "Finance Canada",
-   "kind": "official",
-   "jurisdictions": [],
-   "sectors": [
-    "forest"
-   ]
   },
   {
    "id": "876318426dc1",
