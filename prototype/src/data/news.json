@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-19",
  "items": [
+  {
+   "id": "54fc4588c0b2",
+   "title": "Government of Canada announces surtax expansion to protect Canada’s steel and aluminum industries",
+   "url": "https://www.canada.ca/en/department-finance/news/2026/12/government-of-canada-announces-surtax-expansion-to-protect-canadas-steel-and-aluminum-industries.html",
+   "date": "2026-12-18",
+   "source": "Finance Canada",
+   "kind": "official",
+   "jurisdictions": [],
+   "sectors": [
+    "metals"
+   ]
+  },
   {
    "id": "cba45a1fe15c",
    "title": "President Trump Delivers Lasting Wins for American Farmers, Workers, and Businesses at the G20 Leaders’ Summit",
