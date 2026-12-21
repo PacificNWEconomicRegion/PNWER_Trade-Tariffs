@@ -1,13 +1,13 @@
 {
- "version": "e5dccc99c5c45d49e085",
+ "version": "7c3b9f8833ec1fbe9f32",
  "states": {
   "WA": [
    {
     "kind": "change",
-    "change": -0.3743,
-    "value": 364222.0,
-    "month": "2026-09",
-    "baseMonth": "2024-09",
+    "change": -0.3419,
+    "value": 324926.0,
+    "month": "2026-10",
+    "baseMonth": "2024-10",
     "text": "Canadians crossing the U.S.–Canada border by car at Washington border crossings",
     "source": "Statistics Canada, table 24-10-0053"
    },
@@ -33,10 +33,10 @@
   "ID": [
    {
     "kind": "change",
-    "change": -0.3819,
-    "value": 13250.0,
-    "month": "2026-09",
-    "baseMonth": "2024-09",
+    "change": -0.3475,
+    "value": 10871.0,
+    "month": "2026-10",
+    "baseMonth": "2024-10",
     "text": "Canadians crossing the U.S.–Canada border by car at Idaho border crossings",
     "source": "Statistics Canada, table 24-10-0053"
    },

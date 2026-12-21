@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
- "version": "e5dccc99c5c45d49e085",
- "generatedAt": "2026-12-13T05:40:30Z",
+ "version": "7c3b9f8833ec1fbe9f32",
+ "generatedAt": "2026-12-21T15:11:06Z",
  "files": {
-  "dataset.json": "e5dccc99c5c45d49e0859fc5d8d44f9fdf7810415f3318469771653b3118768a"
+  "dataset.json": "7c3b9f8833ec1fbe9f32b41884dd592c9f79a48f50a7330b970d97535cd6c48b"
  },
  "quality": {
   "passed": true,
@@ -41,7 +41,7 @@
    {
     "name": "Latest month present at Douglas, Pacific Highway and Kingsgate",
     "passed": true,
-    "detail": "Latest month 2026-09"
+    "detail": "Latest month 2026-10"
    },
    {
     "name": "Ports facing WA and ID never exceed the B.C. total",
