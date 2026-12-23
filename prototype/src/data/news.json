@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "items": [
   {
    "id": "54fc4588c0b2",
@@ -68,18 +68,6 @@
    "id": "87fbd9357508",
    "title": "CSMS # 70669374 - Information: Quota Bulletin 27-112 2027 USMCA Textile TPL Canada",
    "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/436543e",
-   "date": "2026-12-14",
-   "source": "U.S. Customs and Border Protection",
-   "kind": "official",
-   "jurisdictions": [],
-   "sectors": [
-    "ag"
-   ]
-  },
-  {
-   "id": "d45fab2f0b2f",
-   "title": "CSMS # 70669049 - Information: Quota Bulletin 27-113 USMCA Agriculture Canada",
-   "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/43652f9",
    "date": "2026-12-14",
    "source": "U.S. Customs and Border Protection",
    "kind": "official",
@@ -193,19 +181,6 @@
    "jurisdictions": [],
    "sectors": [
     "ag"
-   ]
-  },
-  {
-   "id": "c84329ad7ced",
-   "title": "Temporary Suspension of Additional Duties To Offset Canadian Discrimination Against the Commerce of the United States With Respect to Alcoholic Beverages, Dairy, and Motor Vehicles",
-   "url": "https://www.federalregister.gov/documents/2026/08/24/2026-17294/temporary-suspension-of-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of",
-   "date": "2026-08-24",
-   "source": "Federal Register",
-   "kind": "official",
-   "jurisdictions": [],
-   "sectors": [
-    "ag",
-    "mfg"
    ]
   },
   {
