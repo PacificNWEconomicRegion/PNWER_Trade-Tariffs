@@ -8,7 +8,7 @@ This repo holds the **Cross-Border Trade & Tariff Explorer**, a website with two
 - A small dashboard where you pick a sector or business and a jurisdiction.
 - A **2-page fact sheet** you can download as a PDF.
 
-**Live site:** https://pnwer-trade-tariffs.pages.dev (hosted free on Cloudflare Pages)
+**Live site:** https://trade.pnwer.org, embedded on pnwer.org's Trade Dashboard page (hosted free on Cloudflare Pages; also at https://pnwer-trade-tariffs.pages.dev)
 
 **New to the project?** Read the [team guide](docs/WEBSITE_GUIDE.md) (everything on the website, every number, common tasks) and the [decision log](docs/DECISIONS.md) (why things are done this way).
 

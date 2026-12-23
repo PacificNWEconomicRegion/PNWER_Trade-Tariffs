@@ -1,6 +1,6 @@
 # Cross-Border Trade & Tariff Explorer: team guide
 
-**Live site:** https://pnwer-trade-tariffs.pages.dev
+**Live site:** https://trade.pnwer.org, embedded on pnwer.org's Trade Dashboard page (also at https://pnwer-trade-tariffs.pages.dev)
 **Repo:** https://github.com/PacificNWEconomicRegion/PNWER_Trade-Tariffs
 
 This guide explains everything on the website: what each part shows, where the numbers come from, how it stays up to date, and how to make common changes. Two other docs go deeper:
@@ -535,10 +535,12 @@ Replace `prototype/public/pnwer-logo.png` with the new file (a transparent PNG, 
 ### See visitor numbers
 Cloudflare dashboard → **Workers & Pages** → **pnwer-trade-tariffs** → **Metrics** → **Web Analytics**. Turn it on once with **Enable**; it needs no code change and sets no cookies. Visits through the pnwer.org embed count too.
 
-### Use PNWER's own web address (for example trade.pnwer.org)
-1. Cloudflare dashboard → **Workers & Pages** → **pnwer-trade-tariffs** → **Custom domains** → **Set up a custom domain** → enter the address. Do this first.
-2. At PNWER's domain provider, add a **CNAME** record: name `trade`, value `pnwer-trade-tariffs.pages.dev`.
-3. Wait until Cloudflare shows the domain as **Active** (minutes to a few hours), then point the pnwer.org embed at the new address. The `pages.dev` address keeps working.
+### PNWER's web address (trade.pnwer.org)
+`trade.pnwer.org` is set up, and pnwer.org's Trade Dashboard page embeds it. It relies on two settings, which you would repeat for any other address:
+1. Cloudflare dashboard → **Workers & Pages** → **pnwer-trade-tariffs** → **Custom domains**: the address is listed there as **Active**.
+2. At PNWER's domain provider, a **CNAME** record: name `trade`, value `pnwer-trade-tariffs.pages.dev`. Enter the bare name only, with no `https://` and no `/`, or the address won't load.
+
+A change to the record can take a few hours to reach everyone. The `pages.dev` address keeps working either way.
 
 ### Change or remove the team credit
 All the credit text is in `prototype/src/config.ts`: the team name (`SITE_CREDIT_TEAM`), the university name and link (`SITE_CREDIT_SCHOOL`), the student names (`TEAM_MEMBERS`) and the line on page 2 of every fact sheet (`SHEET_CREDIT`). Set `SITE_CREDIT_SHOW_HEADER` to `false` to hide the header line, set `SHEET_CREDIT` to `''` to hide the fact-sheet line, or empty the `TEAM_MEMBERS` list to drop the names. Run the fit check after changing `SHEET_CREDIT`.

@@ -101,7 +101,7 @@ Related docs:
   - GitHub disables scheduled jobs after 60 days with no repository activity. The daily news commits normally prevent that.
 
 ### D11. Cloudflare Pages (free plan) for hosting
-- **Live site:** https://pnwer-trade-tariffs.pages.dev, in PNWER's Cloudflare account. It builds from `main`: root directory `prototype`, build command `npm run build`, output folder `dist`, `NODE_VERSION` = `22`.
+- **Live site:** https://trade.pnwer.org (also https://pnwer-trade-tariffs.pages.dev), in PNWER's Cloudflare account. It builds from `main`: root directory `prototype`, build command `npm run build`, output folder `dist`, `NODE_VERSION` = `22`.
 - **History:** the site started on Vercel's free (Hobby) plan. It moved to Cloudflare Pages in December 2026, when the repo moved to PNWER's GitHub organization.
 - **Why we moved:**
   - Vercel's free plan is for personal, non-commercial use, so an organization's official site would need a paid plan. Cloudflare Pages' free plan has no such limit and needs no payment card.
@@ -110,7 +110,7 @@ Related docs:
 - **Decisions:**
   - No config file: the site has no `404.html`, so Cloudflare serves `index.html` for page addresses like `/factsheet/WA/ag`.
   - Visitor numbers come from Cloudflare Web Analytics, which needs no code and sets no cookies.
-  - PNWER plans its own address (`trade.pnwer.org`), added in Cloudflare first, then as a CNAME at its domain provider. Steps are in the team guide.
+  - PNWER's own address, `trade.pnwer.org`, went live in December 2026: a custom domain in Cloudflare plus a CNAME at PNWER's domain provider. pnwer.org's Trade Dashboard page embeds it. Details are in the team guide.
 - **Tradeoff:** the free plan allows 500 builds a month, far more than the daily jobs and pull requests use.
 
 ### D12. A public repo, with care
