@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
- "version": "7c3b9f8833ec1fbe9f32",
- "generatedAt": "2026-12-21T15:11:06Z",
+ "version": "4e937bd996c7f0303731",
+ "generatedAt": "2026-12-29T15:09:10Z",
  "files": {
-  "dataset.json": "7c3b9f8833ec1fbe9f32b41884dd592c9f79a48f50a7330b970d97535cd6c48b"
+  "dataset.json": "4e937bd996c7f0303731f836c457bae5ab8c0be21ffd739f77809eeed58c35a6"
  },
  "quality": {
   "passed": true,
@@ -26,12 +26,12 @@
    {
     "name": "Latest month present at Blaine, Sumas and Eastport",
     "passed": true,
-    "detail": "Latest month 2026-10"
+    "detail": "Latest month 2026-11"
    },
    {
     "name": "No negative crossing counts",
     "passed": true,
-    "detail": "107 port \u00d7 measure series"
+    "detail": "108 port \u00d7 measure series"
    },
    {
     "name": "Passengers are never fewer than vehicles",

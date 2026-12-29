@@ -1,5 +1,5 @@
 {
- "version": "7c3b9f8833ec1fbe9f32",
+ "version": "4e937bd996c7f0303731",
  "states": {
   "WA": [
    {
@@ -22,10 +22,10 @@
    },
    {
     "kind": "change",
-    "change": -0.1379,
-    "value": 46252.0,
-    "month": "2026-10",
-    "baseMonth": "2024-10",
+    "change": -0.114,
+    "value": 41430.0,
+    "month": "2026-11",
+    "baseMonth": "2024-11",
     "text": "Trucks entering Washington from Canada",
     "source": "U.S. Bureau of Transportation Statistics, Border Crossing Entry Data"
    }
@@ -51,10 +51,10 @@
    },
    {
     "kind": "change",
-    "change": -0.147,
-    "value": 4189.0,
-    "month": "2026-10",
-    "baseMonth": "2024-10",
+    "change": -0.0668,
+    "value": 3732.0,
+    "month": "2026-11",
+    "baseMonth": "2024-11",
     "text": "Trucks entering Idaho from Canada",
     "source": "U.S. Bureau of Transportation Statistics, Border Crossing Entry Data"
    }
