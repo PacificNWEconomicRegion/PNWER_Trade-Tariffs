@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "items": [
   {
    "id": "54fc4588c0b2",
@@ -183,6 +183,16 @@
    "title": "Letter to USTR supporting extension of USMCA, with Northwest associations",
    "url": "https://www.pnwer.org/uploads/2/3/2/9/23295822/pnwer_association_usmca_letter_to_ustr.pdf",
    "date": "2026-04-06",
+   "source": "PNWER",
+   "kind": "pnwer",
+   "jurisdictions": [],
+   "sectors": []
+  },
+  {
+   "id": "8e8f4d4328df",
+   "title": "Neighbor to Neighbour: Strengthening Cross-Border Ties",
+   "url": "https://www.pnwer.org/blog/connect-march-26",
+   "date": "2026-03-09",
    "source": "PNWER",
    "kind": "pnwer",
    "jurisdictions": [],
