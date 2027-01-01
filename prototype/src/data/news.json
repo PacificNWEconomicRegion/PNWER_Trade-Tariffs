@@ -1,6 +1,35 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "items": [
+  {
+   "id": "bd6123e0e0fa",
+   "title": "Year Two of Trade Wins: President Trump Delivers Historic Trade Deals and Results for American Farmers, Workers, and Manufacturers in 2026",
+   "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/december/year-two-trade-wins-president-trump-delivers-historic-trade-deals-and-results-american-farmers",
+   "date": "2026-12-31",
+   "source": "USTR",
+   "kind": "official",
+   "jurisdictions": [],
+   "sectors": [
+    "ag",
+    "mfg",
+    "forest",
+    "metals",
+    "chem"
+   ]
+  },
+  {
+   "id": "13620ba31923",
+   "title": "CSMS # 70789607 - GUIDANCE: Section 232 Duties on Imports of Refined Copper Products",
+   "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/43829e7",
+   "date": "2026-12-31",
+   "source": "U.S. Customs and Border Protection",
+   "kind": "official",
+   "jurisdictions": [],
+   "sectors": [
+    "mfg",
+    "metals"
+   ]
+  },
   {
    "id": "54fc4588c0b2",
    "title": "Government of Canada announces surtax expansion to protect Canada’s steel and aluminum industries",

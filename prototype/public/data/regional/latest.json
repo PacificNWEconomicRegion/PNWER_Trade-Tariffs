@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
- "version": "4e937bd996c7f0303731",
- "generatedAt": "2026-12-29T15:09:10Z",
+ "version": "8a6d7988e179f0c1fe31",
+ "generatedAt": "2027-01-01T15:13:53Z",
  "files": {
-  "dataset.json": "4e937bd996c7f0303731f836c457bae5ab8c0be21ffd739f77809eeed58c35a6"
+  "dataset.json": "8a6d7988e179f0c1fe315ad30fba2c8754101bbcbdc506ec8e7c19faf049fd14"
  },
  "quality": {
   "passed": true,
@@ -56,7 +56,7 @@
    {
     "name": "Latest gas imports present at Sumas and Eastport",
     "passed": true,
-    "detail": "Latest month 2026-09"
+    "detail": "Latest month 2026-10"
    },
    {
     "name": "EIA and Canada Energy Regulator gas volumes agree",
@@ -66,12 +66,12 @@
    {
     "name": "Canadian crude never exceeds all imported crude",
     "passed": true,
-    "detail": "Washington refineries, through 2026-09"
+    "detail": "Washington refineries, through 2026-10"
    },
    {
     "name": "No negative electricity trade",
     "passed": true,
-    "detail": "Through 2026-09"
+    "detail": "Through 2026-10"
    },
    {
     "name": "Latest quarter present for all six border counties",
